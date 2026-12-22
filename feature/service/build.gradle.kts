@@ -66,11 +66,8 @@ kotlin {
 
         androidMain.dependencies {
             implementation(libs.kotlinx.coroutines.android)
-            implementation(libs.jsoup)
             implementation(libs.koin.android)
             implementation(libs.timber)
-            implementation(libs.okhttp.interceptor.logging)
-            implementation(libs.okhttp)
 
             implementation(libs.androidx.room.runtime)
             implementation(libs.androidx.room.ktx)
@@ -81,10 +78,7 @@ kotlin {
         val jvmMain by getting {
             dependencies {
                 implementation(libs.kotlinx.coroutines.swing)
-                implementation(libs.jsoup)
-                implementation(libs.okhttp.interceptor.logging)
-                implementation(libs.okhttp)
-            }
+                        }
         }
     }
 }

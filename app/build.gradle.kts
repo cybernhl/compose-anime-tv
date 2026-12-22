@@ -108,8 +108,6 @@ dependencies {
 
   implementation(libs.okhttp.interceptor.logging)
   implementation(libs.okhttp)
-  implementation(libs.jsoup)
-  implementation(libs.hson)
 
   implementation(libs.androidx.room.runtime)
   ksp(libs.androidx.room.compiler)

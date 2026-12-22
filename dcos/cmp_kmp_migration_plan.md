@@ -69,7 +69,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] Gradle 8.13 → 9.4.1 + AGP 8.13.1 → 9.1.1（core/service 改 com.android.kotlin.multiplatform.library + androidLibrary DSL、app 改 built-in Kotlin；AGP 9.2.1 因 CMP 1.9 資源 plugin 不相容先用 9.1.1，CMP 升上來後再評估）
 - [x] Kotlin 2.2.20 → 2.3.20
 - [x] Kotlin 2.3.20 → 2.4.20（CMP 1.13 前置）
-- [ ] CMP 1.9.0 → 1.10.3（AGP 9 相容所需）→ 1.11 → 1.12 → 1.13（lifecycle/navigation/compileSdk/minSdk 同步）
+- [x] CMP 1.9.0 → 1.10.3 → 1.11.1 → 1.12.2 → 1.13.0（lifecycle 2.11.0、navigation 2.10.0、compileSdk 37、minSdk 24 同步；CI 平台套件名 platforms;android-37.0）
 
 ### 階段 3：淘汰 API 替換（Android 上先行，每項獨立 commit）
 - [x] Accompanist insets → 官方 WindowInsets
@@ -80,7 +80,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 
 ### 階段 4：service 層進 commonMain
 - [ ] service 程式碼 androidMain → commonMain（參考 kmp_step 搬移）
-- [ ] Parser 純 Kotlin：Ksoup 取代 Jsoup/Hson，移除相關依賴
+- [x] Parser 純 Kotlin：Ksoup 取代 Jsoup/Hson，移除相關依賴（ResponseTest 以 jvmTest 復活，CI 執行 fixture 回歸測試）
 - [ ] Ktor engine 分平台（Android/Desktop/iOS）
 - [ ] Room KMP（sqlite-bundled、KSP 分 target、DB 路徑 expect/actual）
 - [ ] Koin DI KMP 化
@@ -132,3 +132,4 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - 2026-12-23：repositories 與 catalog 清理完成，CI 通過（run 51116449494）。階段 1 完成。
 - 2026-12-23：Kotlin 2.2.0 → 2.2.20、KSP 同步，CI 通過（run 51117642245）。
 - 2026-12-23：Gradle 9.4.1 + AGP 9.1.1 + CMP 1.10.3 + KSP 2.3.16 升級完成，CI 通過（run 51121228832）。過程中修：KSP built-in Kotlin 相容、CMP 1.9 資源 plugin 與 AGP 9 不相容、KSP common 設定改 kspAndroid。
+- 2026-12-23：工具鏈到達 Kotlin 2.4.20 / CMP 1.13.0 / compileSdk 37 / minSdk 24，CI 通過（run 51133010288）。階段 3 完成：Accompanist 移除、Material3、Media3 1.11.2。

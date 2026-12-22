@@ -8,7 +8,6 @@ import com.seiko.tv.anime.data.remote.response.sakura.VideoResponse
 import com.seiko.tv.anime.util.html.HtmlDocument
 import com.seiko.tv.anime.util.html.attr
 import com.seiko.tv.anime.util.html.text
-import timber.log.Timber
 
 /**
  * 从 Ksoup 的 HtmlDocument 中提取数据并组装成 Response 数据类的工具。
@@ -141,8 +140,6 @@ fun extractVideoResponse(doc: HtmlDocument): VideoResponse {
 
     // Hson 使用了 PlayUrlStringSerializer，我们在这里手动实现它的逻辑
     val finalPlayUrl = playUrlData.split('$').firstOrNull() ?: ""
-
-    Timber.tag("VideoResponseExtractor").d("Extracted 'data-vid': $playUrlData, Final URL: $finalPlayUrl")
 
     return VideoResponse(playUrl = finalPlayUrl)
 }
