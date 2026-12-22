@@ -26,7 +26,7 @@ dependencyResolutionManagement {
 rootProject.name = "compose-anime-tv"
 
 include(
-    ":app",
-    ":core",
+    ":androidApp",
+    ":shared",
     ":feature:service",
 )

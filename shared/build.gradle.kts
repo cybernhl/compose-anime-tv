@@ -30,7 +30,7 @@ kotlin {
     }
 
     androidLibrary {
-        namespace = "com.seiko.tv.anime.core"
+        namespace = "com.seiko.tv.anime.shared"
         compileSdk = 37
         minSdk = 24
         compilerOptions {

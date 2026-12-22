@@ -43,7 +43,7 @@ jobs:
       - name: Assemble debug APK
         run: |
           set -o pipefail
-          ./gradlew :feature:service:jvmTest :app:assembleDebug --stacktrace --console=plain 2>&1 | tee build.log
+          ./gradlew :feature:service:jvmTest :androidApp:assembleDebug --stacktrace --console=plain 2>&1 | tee build.log
 
       - name: Surface build errors as annotations
         if: failure()
@@ -68,5 +68,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: androidApp/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
