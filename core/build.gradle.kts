@@ -32,7 +32,7 @@ kotlin {
     androidLibrary {
         namespace = "com.seiko.tv.anime.core"
         compileSdk = 37
-        minSdk = 21
+        minSdk = 24
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
         }

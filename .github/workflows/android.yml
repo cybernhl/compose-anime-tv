@@ -34,11 +34,8 @@ jobs:
       - name: Install Android SDK platform 37
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          if ! "$SDKM" "platforms;android-37" "build-tools;36.0.0"; then
-            echo "::error::$("$SDKM" --list 2>/dev/null | grep -E 'platforms;android-3[5-9]' | head -20 | tr '\n' ';')"
-            "$SDKM" "platforms;android-37.0" "build-tools;36.0.0"
-          fi
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-37.0" "build-tools;36.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
