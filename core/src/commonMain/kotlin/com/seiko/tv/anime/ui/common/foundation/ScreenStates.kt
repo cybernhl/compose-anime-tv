@@ -11,10 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.sp
-import com.seiko.tv.anime.R
 
 @Composable
 fun LoadingState(backgroundColor: Color = MaterialTheme.colorScheme.background) {
@@ -33,7 +31,7 @@ fun ErrorState(onRetry: () -> Unit = {}) {
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
     OutlinedButton(onClick = onRetry) {
       Text(
-        text = stringResource(id = R.string.retry),
+        text = "Retry",
         style = TextStyle(color = MaterialTheme.colorScheme.onPrimary, fontSize = 20.sp)
       )
     }
