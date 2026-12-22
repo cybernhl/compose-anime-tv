@@ -1,8 +1,5 @@
-import org.gradle.kotlin.dsl.project
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -15,12 +12,8 @@ plugins {
 group = "com.seiko.tv.anime.feature.service"
 version = "1.0-SNAPSHOT"
 
-configurations.all {
-    resolutionStrategy.cacheChangingModulesFor(0, "seconds")
-}
-
 kotlin {
-    jvm() {
+    jvm {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilations.all {
             compilerOptions.configure {
@@ -36,29 +29,26 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
+    iosArm64()
+    iosSimulatorArm64()
 
     sourceSets {
-        all {
-            languageSettings {
-                optIn("androidx.compose.material3.ExperimentalMaterial3Api")
-                optIn("org.jetbrains.compose.resources.ExperimentalResourceApi")
-            }
-        }
-
         commonMain.dependencies {
-            implementation(libs.kotlin.stdlib)
             implementation(libs.kotlinx.serialization.core)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.kotlinx.coroutines.core)
 
-            implementation(libs.ktor.client.cio)
+            implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.logging)
 
             implementation(libs.ksoup)
             implementation(libs.kermit)
 
             implementation(libs.koin.core)
-            implementation(libs.koin.compose)
+
+            implementation(libs.androidx.room.runtime)
+            implementation(libs.sqlite.bundled)
+            implementation(libs.androidx.paging.common)
         }
 
         commonTest.dependencies {
@@ -67,18 +57,17 @@ kotlin {
 
         androidMain.dependencies {
             implementation(libs.kotlinx.coroutines.android)
+            implementation(libs.ktor.client.cio)
             implementation(libs.koin.android)
-
-            implementation(libs.androidx.room.runtime)
-            implementation(libs.androidx.room.ktx)
-            implementation(libs.androidx.room.paging)
-            implementation(libs.androidx.paging.common.ktx)
         }
 
-        val jvmMain by getting {
-            dependencies {
-                implementation(libs.kotlinx.coroutines.swing)
-                        }
+        jvmMain.dependencies {
+            implementation(libs.kotlinx.coroutines.swing)
+            implementation(libs.ktor.client.cio)
+        }
+
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
         }
     }
 }
@@ -88,11 +77,9 @@ room {
     generateKotlin = true
 }
 
-//ksp {
-//    arg("KOIN_DEFAULT_MODULE", "true")
-//    arg("room.schemaLocation", "$projectDir/schemas")
-//}
-
 dependencies {
     add("kspAndroid", libs.androidx.room.compiler)
+    add("kspJvm", libs.androidx.room.compiler)
+    add("kspIosArm64", libs.androidx.room.compiler)
+    add("kspIosSimulatorArm64", libs.androidx.room.compiler)
 }

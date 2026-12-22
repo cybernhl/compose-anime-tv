@@ -14,7 +14,7 @@ androidx-core-ktx = "1.17.0"
 androidx-activity = "1.11.0"
 androidx-lifecycle = "2.9.4"
 androidx-navigation = "2.9.5"
-androidx-paging = "3.3.6"
+androidx-paging = "3.5.3"
 
 # Compose
 compose-bom = "2025.10.00"
@@ -31,8 +31,8 @@ ktor = "3.3.1"
 okhttp = "5.2.1"
 coil = "3.3.0"
 kermit = "2.2.1"
-room = "2.8.2"
-sqlite = "2.6.1"
+room = "2.8.5"
+sqlite = "2.7.1"
 media3 = "1.11.2"
 ksoup = "0.2.5"
 
@@ -67,7 +67,7 @@ androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx
 androidx-activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "androidx-activity" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
 
-androidx-paging-common-ktx = { module = "androidx.paging:paging-common-ktx", version.ref = "androidx-paging" }
+androidx-paging-common = { module = "androidx.paging:paging-common", version.ref = "androidx-paging" }
 androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version.ref = "androidx-paging" }
 androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "androidx-paging" }
 

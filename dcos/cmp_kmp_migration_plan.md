@@ -79,12 +79,12 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] ExoPlayer 2.15 → Media3 1.11.2（Android 播放流程驗證點；真機播放待使用者驗證）
 
 ### 階段 4：service 層進 commonMain
-- [ ] service 程式碼 androidMain → commonMain（parser 層已搬；repository/Room/DI 待搬）
+- [x] service 程式碼 androidMain → commonMain（parser/repository/Room/DI 全搬，平台差異 expect/actual）
 - [x] Parser 純 Kotlin：Ksoup 取代 Jsoup/Hson，移除相關依賴（ResponseTest 以 jvmTest 復活，CI 執行 fixture 回歸測試）
-- [ ] Ktor engine 分平台（Android/Desktop/iOS）
-- [ ] Room KMP（sqlite-bundled、KSP 分 target、DB 路徑 expect/actual）
+- [x] Ktor engine 分平台（Android/Desktop=CIO、iOS=Darwin）
+- [x] Room KMP 2.8.5（sqlite-bundled、KSP 分 target、DB 路徑 expect/actual、保留 app-anime-db 檔名）
 - [ ] Koin DI KMP 化
-- [ ] 加 iOS targets + iOS CI job（編譯 + 嘗試 IPA）
+- [x] service 加 iOS targets + iOS CI job（macos 編譯驗證；IPA 待 iosApp 階段）
 
 ### 階段 5：UI 進 commonMain 與模組重組
 - [ ] UI/ViewModel/導航/theme/focuskit 進 commonMain

@@ -164,7 +164,7 @@ class AnimeRepository(
 
   suspend fun insertFavoriteAnime(anime: AnimeDetail): Boolean {
     return withContext(ioDispatcher) {
-      val current = System.currentTimeMillis()
+      val current = kotlin.time.Clock.System.now().toEpochMilliseconds()
       dbAnime.insert(
         DbAnime(
           id = 0,

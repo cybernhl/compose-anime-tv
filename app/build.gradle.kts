@@ -125,7 +125,7 @@ dependencies {
   implementation(compose.preview)
 
 
-  implementation(libs.androidx.paging.common.ktx)
+  implementation(libs.androidx.paging.common)
   implementation(libs.androidx.paging.runtime)
   implementation(libs.androidx.paging.compose)
 
