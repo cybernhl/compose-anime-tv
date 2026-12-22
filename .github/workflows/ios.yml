@@ -36,7 +36,7 @@ jobs:
       - name: Compile iOS simulator targets
         run: |
           set -o pipefail
-          ./gradlew :feature:service:compileKotlinIosSimulatorArm64 --stacktrace --console=plain 2>&1 | tee build.log
+          ./gradlew :feature:service:compileKotlinIosSimulatorArm64 :core:compileKotlinIosSimulatorArm64 --stacktrace --console=plain 2>&1 | tee build.log
 
       - name: Surface build errors as annotations
         if: failure()

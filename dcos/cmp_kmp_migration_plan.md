@@ -83,7 +83,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] Parser 純 Kotlin：Ksoup 取代 Jsoup/Hson，移除相關依賴（ResponseTest 以 jvmTest 復活，CI 執行 fixture 回歸測試）
 - [x] Ktor engine 分平台（Android/Desktop=CIO、iOS=Darwin）
 - [x] Room KMP 2.8.5（sqlite-bundled、KSP 分 target、DB 路徑 expect/actual、保留 app-anime-db 檔名）
-- [ ] Koin DI KMP 化
+- [x] Koin DI KMP 化（core DI/Toast 進 commonMain，core 加 iOS targets）
 - [x] service 加 iOS targets + iOS CI job（macos 編譯驗證；IPA 待 iosApp 階段）
 
 ### 階段 5：UI 進 commonMain 與模組重組

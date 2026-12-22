@@ -11,5 +11,11 @@ internal val coroutinesDispatchersModule = module {
   single(defaultDispatcher) { Dispatchers.Default }
   single(ioDispatcher) { Dispatchers.IO }
   single(mainDispatcher) { Dispatchers.Main }
-  single(mainImmediateDispatcher) { Dispatchers.Main.immediate }
+  single(mainImmediateDispatcher) {
+    try {
+      Dispatchers.Main.immediate
+    } catch (e: UnsupportedOperationException) {
+      Dispatchers.Main
+    }
+  }
 }
