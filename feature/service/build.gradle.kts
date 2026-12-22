@@ -60,6 +60,10 @@ kotlin {
 
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
+
+            implementation(libs.androidx.room.runtime)
+            implementation(libs.sqlite.bundled)
+            implementation(libs.androidx.paging.compose)
         }
 
         commonTest.dependencies {

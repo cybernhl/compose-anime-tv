@@ -101,8 +101,10 @@ dependencyResolutionManagement {
 
 rootProject.name = "compose-anime-tv"
 
+
 include(
-  ":app",
   ":core",
   ":feature:service",
+  ":app",
+//  ":desktop"// prepare final is  app:androidApp/iOSApp/desktopApp
 )

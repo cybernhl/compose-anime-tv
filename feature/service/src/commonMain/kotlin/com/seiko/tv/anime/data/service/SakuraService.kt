@@ -11,7 +11,7 @@ import com.seiko.tv.anime.extractTagResponse
 import com.seiko.tv.anime.extractTimeLineResponse
 import com.seiko.tv.anime.extractVideoResponse
 import com.seiko.tv.anime.util.html.HtmlParser
-import com.seiko.tv.anime.util.parser.JsoupHtmlParser
+import com.seiko.tv.anime.util.parser.KsoupHtmlParser
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -21,8 +21,7 @@ private const val USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.114 Safari/537.36 Edg/91.0.864.59"
 
 class SakuraService(private val baseUrl: String, private val client: HttpClient, ) {
-//  val htmlParser: HtmlParser = KsoupHtmlParser()
-private val htmlParser: HtmlParser = JsoupHtmlParser()
+  val htmlParser: HtmlParser = KsoupHtmlParser()
   internal fun wrapUrl(href: String): String {
     return baseUrl + href
   }

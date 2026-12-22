@@ -5,10 +5,9 @@ import com.seiko.tv.anime.data.remote.response.sakura.HomeResponse
 import com.seiko.tv.anime.data.remote.response.sakura.TagResponse
 import com.seiko.tv.anime.data.remote.response.sakura.TimelineResponse
 import com.seiko.tv.anime.data.remote.response.sakura.VideoResponse
-import com.seiko.tv.anime.util.html.HtmlDocument
 import com.seiko.tv.anime.util.html.attr
 import com.seiko.tv.anime.util.html.text
-import timber.log.Timber
+
 
 /**
  * 从 Ksoup 的 HtmlDocument 中提取数据并组装成 Response 数据类的工具。
