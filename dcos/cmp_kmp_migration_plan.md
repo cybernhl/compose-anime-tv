@@ -127,4 +127,5 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 
 - 2026-12-23：baseline CI 通過（run 51113020434，assembleDebug）。
 - 2026-12-23：規劃文件定版、移除 buildSrc、CI docs-only 略過（run 51115093999 通過）。
-- 2026-12-23：repositories 與 catalog 清理完成，待 CI 驗證。
+- 2026-12-23：repositories 與 catalog 清理完成，CI 通過（run 51116449494）。階段 1 完成。
+- 2026-12-23：Kotlin 2.2.0 → 2.2.20、KSP 同步（AGP 9 / CMP 1.10 的前置版本）。

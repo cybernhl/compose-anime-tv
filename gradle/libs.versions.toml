@@ -1,8 +1,8 @@
 [versions]
 # Toolchain
 agp = "8.13.1"
-kotlin = "2.2.0"
-ksp = "2.2.0-2.0.2"
+kotlin = "2.2.20"
+ksp = "2.2.20-2.0.4"
 
 # Kotlin libraries
 kotlinx-coroutines = "1.10.2"
