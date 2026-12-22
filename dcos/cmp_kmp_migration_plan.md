@@ -88,8 +88,8 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 
 ### 階段 5：UI 進 commonMain 與模組重組
 - [x] UI/ViewModel/導航/theme/focuskit 進 commonMain（core 為共享 UI 模組，AnimeTvAppContent 為三平台共用入口）
-- [ ] 模組重組為 shared + androidApp + iosApp + desktopApp（shared/androidApp 已完成，iosApp/desktopApp 進行中）
-- [x] 平台差異 expect/actual：播放器（Android Media3；iOS/Desktop stub）、Toast（共用 overlay）、系統列、焦點/輸入（focuskit 共用 + Escape 等鍵位）
+- [x] 模組重組為 shared + androidApp + iosApp + desktopApp（薄入口；service 併入 shared）
+- [x] 平台差異 expect/actual：播放器（Android Media3；Desktop JavaCvPlayer；iOS stub 待 AVPlayer）、Toast（共用 overlay）、系統列、焦點/輸入（focuskit 共用 + Escape 等鍵位）
 - [ ] Android + iOS CI 全綠
 
 ### 階段 6：Desktop
@@ -97,7 +97,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] Desktop player 整合（JavaCvPlayer 1.0.0 JitPack 引擎 + SkiaVideoSink，JavaCV 裁剪至 FFmpeg；真機播放待使用者驗證）
 
 ### 階段 7：收尾
-- [ ] 規劃文件進度更新、README 更新
+- [x] 規劃文件進度更新、README 更新
 - [ ] 完工回報，待使用者 review OK 後才 merge 回 main（保留逐步 commits、不 squash），
       merge 後刪掉其他分支（feature/kmp、kmp_step、rewrite/cmp-stepwise），只留 main，
       並確認 main CI 通過。merge 與刪分支不在自動執行範圍。
@@ -118,6 +118,11 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
     Gradle 排除 OpenCV 等不需要的 bytedeco 模組與 classifier，避免包體膨脹。
   - 整合順序：先在 Android 升級 Media3 驗證播放流程（本專案原為 ExoPlayer），
     Android+iOS 可動後再接 Desktop player。README 多為 fork 原文，以 code 為準。
+  - 實際整合（2026-12-23）：Desktop 直接以 JitPack 依賴 JavaCvPlayer 引擎層
+    （core/core_ui_compose/core-video-skia 1.0.0 + lib-common-lite），接在共用
+    PlatformPlayer 抽象之後，未引入 media_player 介面層（避免其 WebView/JavaFX
+    等額外依賴）；JavaCV 以 exclude 裁剪至 FFmpeg。iOS 播放器仍為 stub，
+    待 AVPlayer 整合（介面已預留）。
 - Compose compiler：統一版（見第 2 節）。
 - 驗證：本機環境 Gradle daemon 受限，統一用 GitHub Actions；Android 先行，
   iOS 用 macos runner，Desktop 用 ubuntu runner 編譯。
@@ -133,3 +138,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - 2026-12-23：Kotlin 2.2.0 → 2.2.20、KSP 同步，CI 通過（run 51117642245）。
 - 2026-12-23：Gradle 9.4.1 + AGP 9.1.1 + CMP 1.10.3 + KSP 2.3.16 升級完成，CI 通過（run 51121228832）。過程中修：KSP built-in Kotlin 相容、CMP 1.9 資源 plugin 與 AGP 9 不相容、KSP common 設定改 kspAndroid。
 - 2026-12-23：工具鏈到達 Kotlin 2.4.20 / CMP 1.13.0 / compileSdk 37 / minSdk 24，CI 通過（run 51133010288）。階段 3 完成：Accompanist 移除、Material3、Media3 1.11.2。
+- 2026-12-23：階段 4/5/6 完成：service+UI 全 commonMain、Room KMP、模組重組
+  shared+androidApp+iosApp+desktopApp、Desktop JavaCvPlayer 整合、iosApp +
+  unsigned IPA CI。Android/Desktop CI 綠；iOS CI 以 macos runner 驗證中。
+  剩餘：iOS AVPlayer、真機播放驗證、使用者 review 後 merge。
