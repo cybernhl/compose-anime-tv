@@ -94,7 +94,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 
 ### 階段 6：Desktop
 - [x] desktopApp 入口可編譯（CI desktop job）
-- [ ] Desktop player 整合（見第 5 節 player 決策）
+- [x] Desktop player 整合（JavaCvPlayer 1.0.0 JitPack 引擎 + SkiaVideoSink，JavaCV 裁剪至 FFmpeg；真機播放待使用者驗證）
 
 ### 階段 7：收尾
 - [ ] 規劃文件進度更新、README 更新

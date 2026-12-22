@@ -114,6 +114,30 @@ kotlin {
             api(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutines.swing)
             implementation(libs.ktor.client.cio)
+
+            // Desktop player: user's JavaCvPlayer FFmpeg engine via JitPack.
+            implementation(libs.javacv.player.core)
+            implementation(libs.javacv.player.ui.compose)
+            implementation(libs.javacv.player.video.skia)
+            implementation(libs.media3.common.lite)
+            // JavaCV trimmed to FFmpeg only: drop OpenCV and other bytedeco
+            // modules that javacv-platform would otherwise pull in.
+            implementation(libs.bytedeco.javacv.platform) {
+                exclude(group = "org.bytedeco", module = "opencv-platform")
+                exclude(group = "org.bytedeco", module = "opencv")
+                exclude(group = "org.bytedeco", module = "artoolkitplus")
+                exclude(group = "org.bytedeco", module = "flycapture")
+                exclude(group = "org.bytedeco", module = "libdc1394")
+                exclude(group = "org.bytedeco", module = "libfreenect")
+                exclude(group = "org.bytedeco", module = "libfreenect2")
+                exclude(group = "org.bytedeco", module = "librealsense")
+                exclude(group = "org.bytedeco", module = "librealsense2")
+                exclude(group = "org.bytedeco", module = "videoinput")
+                exclude(group = "org.bytedeco", module = "tesseract")
+                exclude(group = "org.bytedeco", module = "leptonica")
+                exclude(group = "org.bytedeco", module = "openblas")
+            }
+            implementation(libs.bytedeco.ffmpeg.platform.gpl)
         }
 
         iosMain.dependencies {

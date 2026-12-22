@@ -31,6 +31,9 @@ ktor = "3.3.1"
 okhttp = "5.2.1"
 coil = "3.3.0"
 kermit = "2.2.1"
+javacv-player = "1.0.0"
+bytedeco-javacv = "1.5.14"
+bytedeco-ffmpeg = "8.1.2-1.5.14"
 room = "2.8.5"
 sqlite = "2.7.1"
 media3 = "1.11.2"
@@ -116,3 +119,10 @@ media3-ui-compose = { module = "androidx.media3:media3-ui-compose", version.ref 
 media3-datasource-okhttp = { module = "androidx.media3:media3-datasource-okhttp", version.ref = "media3" }
 
 ksoup = { module = "com.fleeksoft.ksoup:ksoup", version.ref = "ksoup" }
+
+javacv-player-core = { module = "com.github.CMingTseng.JavaCvPlayer:core", version.ref = "javacv-player" }
+javacv-player-ui-compose = { module = "com.github.CMingTseng.JavaCvPlayer:core_ui_compose", version.ref = "javacv-player" }
+javacv-player-video-skia = { module = "com.github.CMingTseng.JavaCvPlayer:core-video-skia", version.ref = "javacv-player" }
+media3-common-lite = { module = "com.github.cybernhl.media:lib-common-lite", version = "727538c430" }
+bytedeco-javacv-platform = { module = "org.bytedeco:javacv-platform", version.ref = "bytedeco-javacv" }
+bytedeco-ffmpeg-platform-gpl = { module = "org.bytedeco:ffmpeg-platform-gpl", version.ref = "bytedeco-ffmpeg" }
