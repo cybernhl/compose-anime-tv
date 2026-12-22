@@ -6,6 +6,7 @@ plugins {
 android {
   namespace = "com.seiko.tv.anime"
   compileSdk = 37
+  compileSdkMinor = 1
 
   buildFeatures {
     compose = true
