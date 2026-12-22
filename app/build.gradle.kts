@@ -160,7 +160,6 @@ dependencies {
   implementation("com.github.tiann:FreeReflection:3.1.0")
 
   // player https://github.com/google/ExoPlayer
-  implementation(platform(libs.media3.bom))
   implementation(libs.media3.exoplayer)
   implementation(libs.media3.exoplayer.hls)
   implementation(libs.media3.ui)
