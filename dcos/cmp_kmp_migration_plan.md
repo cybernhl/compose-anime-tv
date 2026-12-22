@@ -90,7 +90,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] UI/ViewModel/導航/theme/focuskit 進 commonMain（core 為共享 UI 模組，AnimeTvAppContent 為三平台共用入口）
 - [x] 模組重組為 shared + androidApp + iosApp + desktopApp（薄入口；service 併入 shared）
 - [x] 平台差異 expect/actual：播放器（Android Media3；Desktop JavaCvPlayer；iOS stub 待 AVPlayer）、Toast（共用 overlay）、系統列、焦點/輸入（focuskit 共用 + Escape 等鍵位）
-- [ ] Android + iOS CI 全綠
+- [ ] Android + iOS CI 全綠（Android/Desktop 已綠；iOS job 多次因 GitHub macOS hosted runner 未取得而取消，非程式錯誤，待 runner 可用時驗證）
 
 ### 階段 6：Desktop
 - [x] desktopApp 入口可編譯（CI desktop job）
@@ -142,3 +142,6 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
   shared+androidApp+iosApp+desktopApp、Desktop JavaCvPlayer 整合、iosApp +
   unsigned IPA CI。Android/Desktop CI 綠；iOS CI 以 macos runner 驗證中。
   剩餘：iOS AVPlayer、真機播放驗證、使用者 review 後 merge。
+- 2026-12-23：iOS CI 多次 queued 後因 macOS hosted runner 未取得而取消
+  （macos-latest/macos-15 皆然，macos-14 已不支援），屬外部限制；
+  iOS 編譯/IPA 尚待 runner 可用時驗證，程式與 workflow 已就緒。
