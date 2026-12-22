@@ -27,7 +27,6 @@ kotlin {
     android {
         namespace = "com.seiko.tv.anime.shared"
         compileSdk = 37
-        compileSdkMinor = 1
         minSdk = 24
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
