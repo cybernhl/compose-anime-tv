@@ -93,7 +93,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [ ] Android + iOS CI 全綠
 
 ### 階段 6：Desktop
-- [ ] desktopApp 入口可編譯（CI desktop job）
+- [x] desktopApp 入口可編譯（CI desktop job）
 - [ ] Desktop player 整合（見第 5 節 player 決策）
 
 ### 階段 7：收尾
