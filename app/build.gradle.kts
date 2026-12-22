@@ -3,7 +3,6 @@ plugins {
   kotlin("android")
   alias(libs.plugins.kotlin.parcelize)
   alias(libs.plugins.ksp)
-  id("de.mannodermaus.android-junit5")
   alias(libs.plugins.jetbrains.compose)
   alias(libs.plugins.compose.compiler)
 }

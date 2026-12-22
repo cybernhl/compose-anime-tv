@@ -102,9 +102,6 @@ kotlin {
             implementation(libs.timber)
             implementation(libs.koin.android)
 
-            implementation(libs.google.accompanist.insets)
-            implementation(libs.google.accompanist.systemuicontroller)
-            implementation(libs.google.accompanist.pager)
         }
 
         val jvmMain by getting {
