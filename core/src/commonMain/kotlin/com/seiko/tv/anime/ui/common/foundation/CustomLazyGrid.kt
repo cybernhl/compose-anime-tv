@@ -17,12 +17,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.paging.LoadState
-import androidx.paging.compose.LazyPagingItems
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun <T : Any> LazyGridFor(
-  pagingItems: LazyPagingItems<T>,
+  pagingItems: PagingItems<T>,
   nColumns: Int,
   modifier: Modifier = Modifier,
   title: String = "",

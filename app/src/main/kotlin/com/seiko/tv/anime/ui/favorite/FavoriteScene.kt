@@ -19,7 +19,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusOrder
 import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.paging.compose.collectAsLazyPagingItems
+import com.seiko.tv.anime.ui.common.foundation.collectAsPagingItems
 import com.seiko.compose.focuskit.ItemScrollBehaviour
 import com.seiko.compose.focuskit.animateScrollToItem
 import com.seiko.compose.focuskit.focusClick
@@ -35,7 +35,7 @@ private const val FavoriteColumnNum = 5
 @Composable
 fun FavoriteScene() {
   val viewModel: FavoriteViewModel = koinViewModel()
-  val list = viewModel.favorites.collectAsLazyPagingItems()
+  val list = viewModel.favorites.collectAsPagingItems()
 
   val navigator = LocalAppNavigator.current
 

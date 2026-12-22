@@ -79,6 +79,7 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.koin.compose.viewmodel.navigation)
 
+            implementation(libs.androidx.paging.common)
             implementation(libs.kermit)
             implementation(libs.kotlinx.atomicfu)
             implementation(project(":feature:service"))

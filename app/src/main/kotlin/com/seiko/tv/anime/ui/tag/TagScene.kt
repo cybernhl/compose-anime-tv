@@ -32,7 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
-import androidx.paging.compose.collectAsLazyPagingItems
+import com.seiko.tv.anime.ui.common.foundation.collectAsPagingItems
 import com.seiko.compose.focuskit.ScrollBehaviour
 import com.seiko.compose.focuskit.animateScrollToItem
 import com.seiko.compose.focuskit.focusClick
@@ -50,7 +50,7 @@ import com.seiko.tv.anime.ui.theme.uiValue
 @Composable
 fun TagScene(uri: String) {
   val viewModel = tagViewModel(uri)
-  val animes = viewModel.animes.collectAsLazyPagingItems()
+  val animes = viewModel.animes.collectAsPagingItems()
 
   val navigator = LocalAppNavigator.current
 
