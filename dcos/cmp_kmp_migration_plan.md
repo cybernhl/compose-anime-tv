@@ -76,7 +76,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] Accompanist pager → Foundation Pager（userScrollEnabled=false 取代拖曳吞噬 hack）
 - [x] Accompanist systemuicontroller → WindowCompat 官方做法
 - [ ] Material2 → Material3
-- [ ] ExoPlayer 2.15 → Media3
+- [x] ExoPlayer 2.15 → Media3 1.11.2（Android 播放流程驗證點；真機播放待使用者驗證）
 
 ### 階段 4：service 層進 commonMain
 - [ ] service 程式碼 androidMain → commonMain（參考 kmp_step 搬移）

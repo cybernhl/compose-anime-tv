@@ -2,8 +2,8 @@ package com.seiko.compose.player
 
 import android.net.Uri
 import androidx.annotation.RawRes
-import com.google.android.exoplayer2.MediaItem
-import com.google.android.exoplayer2.upstream.RawResourceDataSource
+import androidx.media3.common.MediaItem
+import androidx.media3.datasource.RawResourceDataSource
 
 sealed class VideoPlayerSource {
 

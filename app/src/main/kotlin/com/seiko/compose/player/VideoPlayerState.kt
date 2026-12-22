@@ -1,7 +1,7 @@
 package com.seiko.compose.player
 
 import android.os.Parcelable
-import com.google.android.exoplayer2.Player
+import androidx.media3.common.Player
 import kotlinx.parcelize.Parcelize
 
 @Parcelize

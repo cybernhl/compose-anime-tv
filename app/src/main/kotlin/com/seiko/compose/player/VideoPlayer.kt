@@ -13,7 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import com.google.android.exoplayer2.Player
+import androidx.media3.common.Player
 import com.seiko.compose.player.internal.DefaultVideoPlayerController
 import com.seiko.compose.player.ui.MediaControlKeyEvent
 import com.seiko.compose.player.ui.MediaControlLayout

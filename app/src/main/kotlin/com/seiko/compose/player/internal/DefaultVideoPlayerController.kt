@@ -1,7 +1,7 @@
 package com.seiko.compose.player.internal
 
-import com.google.android.exoplayer2.Player
-import com.google.android.exoplayer2.video.VideoSize
+import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
 import com.seiko.compose.player.VideoPlayerAction
 import com.seiko.compose.player.VideoPlayerController
 import com.seiko.compose.player.VideoPlayerState
