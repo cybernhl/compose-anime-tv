@@ -57,7 +57,6 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.animation)
             implementation(compose.animationGraphics)
-            implementation(compose.material)
             implementation(compose.materialIconsExtended)
             implementation(compose.material3)
             implementation(compose.components.resources)

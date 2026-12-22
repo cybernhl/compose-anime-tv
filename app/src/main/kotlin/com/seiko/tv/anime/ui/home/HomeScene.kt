@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.MaterialTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
@@ -42,7 +42,7 @@ fun HomeScene() {
   Box(
     modifier = Modifier
       .fillMaxSize()
-      .background(MaterialTheme.colors.background)
+      .background(MaterialTheme.colorScheme.background)
   ) {
     LazyRow(Modifier.align(Alignment.Center)) {
       itemsIndexed(list) { index, item ->

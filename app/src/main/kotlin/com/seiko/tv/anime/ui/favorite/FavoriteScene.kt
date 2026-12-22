@@ -4,8 +4,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyListItemInfo
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -43,7 +43,7 @@ fun FavoriteScene() {
   var focusIndex by rememberSaveable { mutableStateOf(0) }
 
   Surface(
-    color = MaterialTheme.colors.background,
+    color = MaterialTheme.colorScheme.background,
     modifier = Modifier.fillMaxSize(),
   ) {
     LazyGridFor(
