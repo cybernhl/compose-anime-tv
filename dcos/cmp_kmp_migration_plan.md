@@ -79,7 +79,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] ExoPlayer 2.15 → Media3 1.11.2（Android 播放流程驗證點；真機播放待使用者驗證）
 
 ### 階段 4：service 層進 commonMain
-- [ ] service 程式碼 androidMain → commonMain（參考 kmp_step 搬移）
+- [ ] service 程式碼 androidMain → commonMain（parser 層已搬；repository/Room/DI 待搬）
 - [x] Parser 純 Kotlin：Ksoup 取代 Jsoup/Hson，移除相關依賴（ResponseTest 以 jvmTest 復活，CI 執行 fixture 回歸測試）
 - [ ] Ktor engine 分平台（Android/Desktop/iOS）
 - [ ] Room KMP（sqlite-bundled、KSP 分 target、DB 路徑 expect/actual）
