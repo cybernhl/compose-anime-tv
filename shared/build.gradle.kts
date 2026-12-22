@@ -24,7 +24,7 @@ kotlin {
         }
     }
 
-    androidLibrary {
+    android {
         namespace = "com.seiko.tv.anime.shared"
         compileSdk = 37
         compileSdkMinor = 1
