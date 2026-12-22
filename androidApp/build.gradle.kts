@@ -1,9 +1,5 @@
 plugins {
   id("com.android.application")
-  alias(libs.plugins.kotlin.parcelize)
-  alias(libs.plugins.ksp)
-  alias(libs.plugins.jetbrains.compose)
-  alias(libs.plugins.compose.compiler)
 }
 
 android {
@@ -44,12 +40,6 @@ android {
         getDefaultProguardFile("proguard-android-optimize.txt"),
         "proguard-rules.pro"
       )
-    }
-  }
-
-  sourceSets {
-    getByName("debug") {
-      java.srcDir(File("build/generated/ksp/debug/kotlin"))
     }
   }
 
@@ -95,62 +85,12 @@ kotlin {
 }
 
 dependencies {
-  implementation(libs.kotlin.stdlib)
   implementation(project(":shared"))
   implementation(libs.androidx.core.ktx)
-  implementation(libs.androidx.activity.ktx)
   implementation(libs.androidx.activity.compose)
-
-  implementation(libs.kotlinx.coroutines.core)
-  implementation(libs.kotlinx.coroutines.android)
-  implementation(libs.kotlinx.serialization.json)
-
-  implementation(libs.okhttp.interceptor.logging)
-  implementation(libs.okhttp)
-
-  implementation(libs.androidx.room.runtime)
-  ksp(libs.androidx.room.compiler)
-  implementation(libs.androidx.room.ktx)
-
-
-  implementation(compose.ui)
-  implementation(compose.runtime)
-  implementation(compose.foundation)
-  implementation(compose.animation)
-  implementation(compose.materialIconsExtended)
-  implementation(compose.material3)
-  implementation(compose.components.resources)
-  implementation(compose.preview)
-
-
-  implementation(libs.androidx.paging.common)
-
-  implementation(libs.jetbrains.androidx.navigation.compose   )
-  implementation(libs.jetbrains.androidx.lifecycle.viewmodel  )
-  implementation(libs.jetbrains.androidx.lifecycle.viewmodel.compose  )
-  implementation(libs.jetbrains.androidx.lifecycle.runtime.compose )
-
-
-
   implementation(libs.coil)
-  implementation(libs.coil.core)
-  implementation(libs.coil.compose)
-  implementation(libs.coil.network.okhttp )
-
-
-  implementation(libs.koin.core)
-  implementation(libs.koin.compose)
   implementation(libs.koin.android)
-  implementation(libs.koin.compose.viewmodel)
-  implementation(libs.koin.compose.viewmodel.navigation)
-
-  implementation(libs.kermit)
-//    junit5()
-//    test()
-//    androidTest()
 
   // hidden api by pass https://github.com/tiann/FreeReflection
   implementation("com.github.tiann:FreeReflection:3.1.0")
-
-  // player https://github.com/google/ExoPlayer
 }
