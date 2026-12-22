@@ -8,7 +8,7 @@ sealed class VideoPlayerAction {
   ) : VideoPlayerAction()
 
   data class ControlsVisible(val isVisible: Boolean) : VideoPlayerAction()
-  data class PlaybackState(val playbackState: Int) : VideoPlayerAction()
+  data class PlaybackStateChanged(val playbackState: PlaybackState) : VideoPlayerAction()
   data class PlayState(val isPlaying: Boolean) : VideoPlayerAction()
   data class VideoSize(val videoSize: Pair<Int, Int>) : VideoPlayerAction()
   data class SeekDirection(val seekDirection: VideoSeekDirection) : VideoPlayerAction()
@@ -22,7 +22,7 @@ fun stateReducer(state: VideoPlayerState, action: VideoPlayerAction): VideoPlaye
       bufferedPosition = action.bufferedPosition
     )
     is VideoPlayerAction.ControlsVisible -> state.copy(controlsVisible = action.isVisible)
-    is VideoPlayerAction.PlaybackState -> state.copy(playbackState = action.playbackState)
+    is VideoPlayerAction.PlaybackStateChanged -> state.copy(playbackState = action.playbackState)
     is VideoPlayerAction.PlayState -> state.copy(isPlaying = action.isPlaying)
     is VideoPlayerAction.VideoSize -> state.copy(videoSize = action.videoSize)
     is VideoPlayerAction.SeekDirection -> state.copy(seekDirection = action.seekDirection)

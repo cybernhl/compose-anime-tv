@@ -1,7 +1,8 @@
 package com.seiko.compose.player.internal
 
-import androidx.media3.common.Player
-import androidx.media3.common.VideoSize
+import com.seiko.compose.player.PlatformPlayer
+import com.seiko.compose.player.PlatformPlayerListener
+import com.seiko.compose.player.PlaybackState
 import com.seiko.compose.player.VideoPlayerAction
 import com.seiko.compose.player.VideoPlayerController
 import com.seiko.compose.player.VideoPlayerState
@@ -25,7 +26,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class DefaultVideoPlayerController(
-  private val player: Player,
+  private val player: PlatformPlayer,
   private val coroutineScope: CoroutineScope,
   initialState: VideoPlayerState,
 ) : VideoPlayerController {
@@ -50,28 +51,28 @@ internal class DefaultVideoPlayerController(
   override val isPlaying: Boolean
     get() = player.playWhenReady
 
-  private val playerListener = object : Player.Listener {
+  private val playerListener = object : PlatformPlayerListener {
 
-    override fun onPlaybackStateChanged(playbackState: Int) {
-      if (playbackState == Player.STATE_READY) {
+    override fun onPlaybackStateChanged(state: PlaybackState) {
+      if (state == PlaybackState.READY) {
         seekFinish()
         updateProgress()
       }
-      updatePlaybackState(playbackState)
+      updatePlaybackState(state)
     }
 
-    override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+    override fun onPlayWhenReadyChanged(playWhenReady: Boolean) {
       updatePlayState(playWhenReady)
     }
 
-    override fun onVideoSizeChanged(videoSize: VideoSize) {
-      updateVideoSize(videoSize.width, videoSize.height)
+    override fun onVideoSizeChanged(width: Int, height: Int) {
+      updateVideoSize(width, height)
     }
   }
 
   init {
     player.playWhenReady = initialState.isPlaying
-    player.addListener(playerListener)
+    player.setListener(playerListener)
   }
 
   override fun play() {
@@ -142,8 +143,8 @@ internal class DefaultVideoPlayerController(
     )
   }
 
-  private fun updatePlaybackState(playbackState: Int) {
-    intents.trySend(VideoPlayerAction.PlaybackState(playbackState))
+  private fun updatePlaybackState(playbackState: PlaybackState) {
+    intents.trySend(VideoPlayerAction.PlaybackStateChanged(playbackState))
   }
 
   private fun updatePlayState(playWhenReady: Boolean) {

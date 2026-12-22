@@ -11,12 +11,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.seiko.compose.focuskit.handleBack
 import com.seiko.compose.player.TvVideoPlayer
-import com.seiko.compose.player.rememberPlayer
+import com.seiko.compose.player.rememberPlatformPlayer
 import com.seiko.compose.player.rememberVideoPlayerController
 import com.seiko.tv.anime.LocalAppNavigator
 import com.seiko.tv.anime.ui.common.foundation.LoadingState
 import com.seiko.tv.anime.ui.common.foundation.TvSelectDialog
-import com.seiko.tv.anime.util.video.HlsVideoPlayerFactory
 
 @Composable
 fun PlayerScene(episode: String) {
@@ -28,7 +27,7 @@ fun PlayerScene(episode: String) {
     return
   }
 
-  val player = rememberPlayer(source!!, HlsVideoPlayerFactory)
+  val player = rememberPlatformPlayer(source!!)
   val controller = rememberVideoPlayerController(player)
 
   var openDialog by remember { mutableStateOf(false) }
@@ -50,7 +49,7 @@ fun PlayerScene(episode: String) {
         if (!openDialog) {
           openDialog = true
           savePlayState()
-          player.pause()
+          controller.pause()
         }
       }
   ) {

@@ -4,53 +4,59 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.Saver
-import androidx.compose.runtime.saveable.SaverScope
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.media3.common.Player
 import com.seiko.compose.player.internal.DefaultVideoPlayerController
 import com.seiko.compose.player.ui.MediaControlKeyEvent
 import com.seiko.compose.player.ui.MediaControlLayout
-import com.seiko.compose.player.ui.MediaPlayerLayout
 
 internal val LocalVideoPlayerController =
   compositionLocalOf<VideoPlayerController> { error("VideoPlayerController is not initialized") }
 
-@Composable
-fun rememberPlayer(
-  source: VideoPlayerSource,
-  factory: VideoPlayerFactory = VideoPlayerFactory
-): Player {
-  val context = LocalContext.current
-  return remember(source, factory) {
-    factory.createPlayer(context, source)
+private val VideoPlayerStateSaver = listSaver<VideoPlayerState, Any>(
+  save = {
+    listOf(
+      it.isPlaying, it.controlsVisible, it.controlsEnabled,
+      it.duration, it.currentPosition, it.bufferedPosition,
+      it.videoSize.first, it.videoSize.second,
+      it.playbackState.name, it.seekDirection.name,
+    )
+  },
+  restore = {
+    VideoPlayerState(
+      isPlaying = it[0] as Boolean,
+      controlsVisible = it[1] as Boolean,
+      controlsEnabled = it[2] as Boolean,
+      duration = it[3] as Long,
+      currentPosition = it[4] as Long,
+      bufferedPosition = it[5] as Long,
+      videoSize = (it[6] as Int) to (it[7] as Int),
+      playbackState = PlaybackState.valueOf(it[8] as String),
+      seekDirection = VideoSeekDirection.valueOf(it[9] as String),
+    )
   }
-}
+)
 
 @Composable
-fun rememberVideoPlayerController(player: Player): VideoPlayerController {
+fun rememberVideoPlayerController(player: PlatformPlayer): VideoPlayerController {
   val coroutineScope = rememberCoroutineScope()
-  return rememberSaveable(
+  val controller = rememberSaveable(
     player, coroutineScope,
-    saver = object : Saver<DefaultVideoPlayerController, VideoPlayerState> {
-      override fun restore(value: VideoPlayerState): DefaultVideoPlayerController {
-        return DefaultVideoPlayerController(
+    saver = listSaver<DefaultVideoPlayerController, Any>(
+      save = { VideoPlayerStateSaver.run { save(it.currentState) } ?: emptyList() },
+      restore = {
+        DefaultVideoPlayerController(
           player = player,
-          initialState = value,
+          initialState = VideoPlayerStateSaver.restore(it) ?: VideoPlayerState(),
           coroutineScope = coroutineScope
         )
       }
-
-      override fun SaverScope.save(value: DefaultVideoPlayerController): VideoPlayerState {
-        return value.currentState
-      }
-    },
+    ),
     init = {
       DefaultVideoPlayerController(
         player = player,
@@ -59,15 +65,18 @@ fun rememberVideoPlayerController(player: Player): VideoPlayerController {
       )
     }
   )
+  DisposableEffect(player) {
+    onDispose { player.release() }
+  }
+  return controller
 }
 
 @Composable
 fun TvVideoPlayer(
   source: VideoPlayerSource,
   modifier: Modifier = Modifier,
-  playerFactory: VideoPlayerFactory = VideoPlayerFactory,
 ) {
-  val player = rememberPlayer(source, playerFactory)
+  val player = rememberPlatformPlayer(source)
   val controller = rememberVideoPlayerController(player)
   TvVideoPlayer(
     player = player,
@@ -78,7 +87,7 @@ fun TvVideoPlayer(
 
 @Composable
 fun TvVideoPlayer(
-  player: Player,
+  player: PlatformPlayer,
   controller: VideoPlayerController,
   modifier: Modifier = Modifier,
 ) {
@@ -86,7 +95,7 @@ fun TvVideoPlayer(
     LocalVideoPlayerController provides controller
   ) {
     Box(modifier = modifier.background(Color.Black)) {
-      MediaPlayerLayout(player, modifier = Modifier.matchParentSize())
+      PlatformPlayerSurface(player, modifier = Modifier.matchParentSize())
       MediaControlLayout(modifier = Modifier.matchParentSize())
       MediaControlKeyEvent(modifier = Modifier.matchParentSize())
     }

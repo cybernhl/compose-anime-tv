@@ -19,13 +19,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.media3.common.Player
+import com.seiko.compose.player.PlaybackState
 
 @Composable
 fun PlayToggleButton(
   modifier: Modifier = Modifier,
   isPlaying: Boolean,
-  playbackState: Int,
+  playbackState: PlaybackState,
 ) {
   IconButton(
     modifier = modifier,
@@ -33,20 +33,20 @@ fun PlayToggleButton(
   ) {
 
     when (playbackState) {
-      Player.STATE_READY -> {
+      PlaybackState.READY -> {
         if (isPlaying) {
           ShadowedIcon(icon = Icons.Filled.Pause)
         } else {
           ShadowedIcon(icon = Icons.Filled.PlayArrow)
         }
       }
-      Player.STATE_ENDED -> {
+      PlaybackState.ENDED -> {
         ShadowedIcon(icon = Icons.Filled.Restore)
       }
-      Player.STATE_BUFFERING -> {
+      PlaybackState.BUFFERING -> {
         CircularProgressIndicator()
       }
-      Player.STATE_IDLE -> {
+      PlaybackState.IDLE -> {
       }
     }
   }
@@ -82,12 +82,12 @@ fun ShadowedIcon(
 fun PlayToggleButtonPreview() {
   Column {
     Row {
-      PlayToggleButton(isPlaying = true, playbackState = Player.STATE_READY)
-      PlayToggleButton(isPlaying = false, playbackState = Player.STATE_READY)
+      PlayToggleButton(isPlaying = true, playbackState = PlaybackState.READY)
+      PlayToggleButton(isPlaying = false, playbackState = PlaybackState.READY)
     }
     Row {
-      PlayToggleButton(isPlaying = false, playbackState = Player.STATE_ENDED)
-      PlayToggleButton(isPlaying = false, playbackState = Player.STATE_BUFFERING)
+      PlayToggleButton(isPlaying = false, playbackState = PlaybackState.ENDED)
+      PlayToggleButton(isPlaying = false, playbackState = PlaybackState.BUFFERING)
     }
   }
 }
