@@ -38,6 +38,35 @@ jobs:
           set -o pipefail
           ./gradlew :shared:compileKotlinIosSimulatorArm64 --stacktrace --console=plain 2>&1 | tee build.log
 
+      - name: Build iOS app (simulator, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp \
+            -configuration Debug -sdk iphonesimulator \
+            -derivedDataPath build/ios-derived \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee -a build.log
+
+      - name: Build unsigned device IPA
+        run: |
+          set -o pipefail
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build/ios-device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee -a build.log
+          APP_PATH=$(find build/ios-device/Build/Products -name 'iosApp.app' -maxdepth 3 | head -1)
+          echo "app: $APP_PATH"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/
+          cd build/ipa && zip -qr ../iosApp-unsigned.ipa Payload
+
+      - name: Upload unsigned IPA
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iosApp-unsigned-ipa
+          path: build/iosApp-unsigned.ipa
+          if-no-files-found: warn
+
       - name: Surface build errors as annotations
         if: failure()
         run: |
@@ -49,7 +78,7 @@ jobs:
           for i, line in enumerate(lines):
               if "What went wrong" in line:
                   picked.extend(lines[i:i+25])
-              elif re.search(r"(^e: |error:|FAILURE:|Could not|Unresolved reference|FAILED|AssertionError|expected)", line):
+              elif re.search(r"(^e: |error:|FAILURE:|BUILD FAILED|error: |warning: .*error"|Could not|Unresolved reference|FAILED|AssertionError|expected)", line):
                   picked.extend(lines[i:i+3])
           text = "\n".join(picked[-60:]) or "\n".join(lines[-60:])
           text = text.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D")[:6000]

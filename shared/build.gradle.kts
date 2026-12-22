@@ -122,7 +122,7 @@ kotlin {
             implementation(libs.media3.common.lite)
             // JavaCV trimmed to FFmpeg only: drop OpenCV and other bytedeco
             // modules that javacv-platform would otherwise pull in.
-            implementation(libs.bytedeco.javacv.platform) {
+            implementation("org.bytedeco:javacv-platform:${libs.versions.bytedeco.javacv.get()}") {
                 exclude(group = "org.bytedeco", module = "opencv-platform")
                 exclude(group = "org.bytedeco", module = "opencv")
                 exclude(group = "org.bytedeco", module = "artoolkitplus")
