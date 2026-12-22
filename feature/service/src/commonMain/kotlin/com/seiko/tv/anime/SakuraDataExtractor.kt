@@ -57,7 +57,7 @@ fun extractDetailResponse(doc: HtmlDocument): DetailResponse {
     val rating = doc.select("div.score > em").firstOrNull()?.text()?.toFloatOrNull() ?: 0.0f
 
     val tags = doc.select("div.sinfo > span").map { tagEl ->
-        val tip = tagEl.ownText().trim() // e.g., "地区:", "年代:"
+        val tip = tagEl.select("label").text().trim().trimEnd(':', '：') // e.g. "地区", "上映"
         val titles = tagEl.select("a").map { it.text() }
         val hrefs = tagEl.select("a").map { it.attr("href") }
         DetailResponse.Tag(tip = tip, titles = titles, hrefs = hrefs)
@@ -93,7 +93,7 @@ fun extractTagResponse(doc: HtmlDocument): TagResponse {
         val tagsEl = animeEl.select("span").getOrNull(1)
         val tag = if (tagsEl != null) {
             TagResponse.Tag(
-                titles = tagsEl.select("label").map { it.text() },
+                titles = tagsEl.select("a").map { it.text() },
                 hrefs = tagsEl.select("a").map { it.attr("href") }
             )
         } else {
