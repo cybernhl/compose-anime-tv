@@ -3,17 +3,11 @@ package com.seiko.tv.anime.desktop
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
-import coil3.ImageLoader
-import coil3.SingletonImageLoader
 import com.seiko.tv.anime.AnimeTvAppContent
-import com.seiko.tv.anime.di.initKoin
-import org.koin.core.context.GlobalContext
+import com.seiko.tv.anime.di.initShared
 
 fun main() {
-    initKoin()
-    SingletonImageLoader.setSafe {
-        GlobalContext.get().get<ImageLoader>()
-    }
+    initShared()
     application {
         val windowState = rememberWindowState()
         Window(
