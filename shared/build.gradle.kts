@@ -1,8 +1,5 @@
-import org.gradle.kotlin.dsl.project
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -10,17 +7,15 @@ plugins {
     alias(libs.plugins.jetbrains.compose)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.room)
+    alias(libs.plugins.ksp)
 }
 
 group = "com.seiko.tv.anime"
 version = "1.0-SNAPSHOT"
 
-configurations.all {
-    resolutionStrategy.cacheChangingModulesFor(0, "seconds")
-}
-
 kotlin {
-    jvm() {
+    jvm {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilations.all {
             compilerOptions.configure {
@@ -37,8 +32,18 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
-    iosArm64()
-    iosSimulatorArm64()
+    iosArm64 {
+        binaries.framework {
+            baseName = "Shared"
+            isStatic = true
+        }
+    }
+    iosSimulatorArm64 {
+        binaries.framework {
+            baseName = "Shared"
+            isStatic = true
+        }
+    }
 
     sourceSets {
         all {
@@ -49,7 +54,6 @@ kotlin {
         }
 
         commonMain.dependencies {
-            implementation(libs.kotlin.stdlib)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.core)
             implementation(libs.kotlinx.serialization.json)
@@ -73,18 +77,24 @@ kotlin {
             implementation(libs.coil)
             implementation(libs.coil.core)
             implementation(libs.coil.compose)
+            implementation(libs.coil.network.ktor3)
 
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.koin.compose.viewmodel.navigation)
 
-            implementation(libs.androidx.paging.common)
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.logging)
+
+            implementation(libs.ksoup)
             implementation(libs.kermit)
             implementation(libs.kotlinx.atomicfu)
-            implementation(project(":feature:service"))
 
-
+            implementation(libs.androidx.room.runtime)
+            implementation(libs.androidx.room.paging)
+            implementation(libs.sqlite.bundled)
+            implementation(libs.androidx.paging.common)
         }
 
         commonTest.dependencies {
@@ -93,23 +103,39 @@ kotlin {
 
         androidMain.dependencies {
             implementation(libs.kotlinx.coroutines.android)
+            implementation(libs.ktor.client.cio)
+            implementation(libs.koin.android)
             implementation(libs.media3.exoplayer)
             implementation(libs.media3.exoplayer.hls)
             implementation(libs.media3.ui)
         }
 
-        val jvmMain by getting {
-            dependencies {
-                api(compose.desktop.currentOs)
-                implementation(libs.kotlinx.coroutines.swing)
-            }
+        jvmMain.dependencies {
+            api(compose.desktop.currentOs)
+            implementation(libs.kotlinx.coroutines.swing)
+            implementation(libs.ktor.client.cio)
+        }
+
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
         }
     }
 }
-
 
 compose.resources {
     publicResClass = true
     packageOfResClass = "com.seiko.tv.anime"
     generateResClass = always
+}
+
+room {
+    schemaDirectory("$projectDir/schemas")
+    generateKotlin = true
+}
+
+dependencies {
+    add("kspAndroid", libs.androidx.room.compiler)
+    add("kspJvm", libs.androidx.room.compiler)
+    add("kspIosArm64", libs.androidx.room.compiler)
+    add("kspIosSimulatorArm64", libs.androidx.room.compiler)
 }

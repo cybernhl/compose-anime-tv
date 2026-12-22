@@ -97,7 +97,6 @@ kotlin {
 dependencies {
   implementation(libs.kotlin.stdlib)
   implementation(project(":shared"))
-  implementation(project(":feature:service"))
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.activity.ktx)
   implementation(libs.androidx.activity.compose)

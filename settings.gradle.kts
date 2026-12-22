@@ -28,5 +28,4 @@ rootProject.name = "compose-anime-tv"
 include(
     ":androidApp",
     ":shared",
-    ":feature:service",
 )
