@@ -30,7 +30,7 @@ kotlin {
     }
     androidLibrary {
         namespace = "com.seiko.tv.anime.feature.service"
-        compileSdk = 36
+        compileSdk = 37
         minSdk = 21
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
