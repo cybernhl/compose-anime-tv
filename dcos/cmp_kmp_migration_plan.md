@@ -1,218 +1,116 @@
-# Compose Multiplatform (CMP) + Kotlin Multiplatform (KMP) 遷移規劃書
+# compose-anime-tv 逐步改寫規劃（CMP / KMP）
 
-本文件為 **compose-anime-tv** 專案從純 Android 應用逐步遷移至 **CMP (Compose Multiplatform) + KMP (Kotlin Multiplatform)** 全平台（Android + iOS + Desktop JVM）架構的完整技術規劃與實施步驟。
+> 本文件取代 2026-12-22 的初版規劃。初版把 `kmp_step` 分支的骨架寫成 main 現況，
+> 且缺驗收標準；本版以實際 code 與 git 盤點為基準，逐步執行、逐步驗證。
+> 分支：`rewrite/cmp-stepwise`（自 main 開出）。每一步一個 commit，push 後以
+> GitHub Actions 驗證，通過才進下一步。完成後以 `--no-ff` merge 回 main，
+> 保留逐步 commits（不 squash），讓 history 看得出版本演進。
 
----
+## 1. 現況盤點（main @ 845557f，實測）
 
-## 一、 現狀分析與遷移目標
+- 2021-05 初版，Compose 1.0 世代寫法；2022-04 Hilt 改 Koin 後停滯；
+  2025-10 已升級一波（Gradle/AGP/Kotlin、Compose BOM、Coil 3、version catalog、
+  JetBrains Compose、OkHttp 改 Ktor、Ksoup、core/service 換 KMP plugin）但未改完。
+- 模組只有 `:app`（純 Android，68 個 kt，含全部 Scene/ViewModel/Router/focuskit/播放器）、
+  `:core`（7 個 kt）、`:feature:service`（25 個 kt）。沒有 desktop / iosApp。
+- `:core`、`:feature:service` 用 KMP plugin 且宣告 commonMain 依賴，但程式碼 100% 在
+  androidMain，commonMain 目錄不存在，target 只有 android + jvm，無 iOS target。
+- 早期痕跡：UI 全 Material2（material3 依賴已宣告但未使用）、Accompanist 0.30.1
+  （insets/pager/systemuicontroller，皆已淘汰）、ExoPlayer 2.15.0（Media3 之前）、
+  FreeReflection、buildSrc 死碼、catalog 660 行多數未使用、大量舊 repository
+  （jcenter/aliyun 等）。
+- 版本：Gradle 8.13、AGP 8.13.1、Kotlin 2.2.0、CMP 1.9.0、compileSdk 36、minSdk 23（app）。
+- 其他分支：`feature/kmp`（2022 年嘗試，分岔太久不可 merge，僅參考）；
+  `kmp_step`（2026-12-22 模板骨架 + service 搬移，未完成，僅挑用）。
 
-### 1. 專案現況 (Current Architecture)
-- **:app** (Android Application)
-  - 包含大部分 Compose UI 畫面 (`HomeScene`, `DetailScene`, `TagScene`, `FeedScene`, `FavoriteScene`, `PlayerScene`)。
-  - 包含 ViewModel、Jetpack Navigation 路由機制、TV D-Pad 焦點控制 (`focuskit`)、播放器 (`ExoPlayer`)。
-- **:core** (KMP Library Module)
-  - 已具備基本的 `commonMain`, `androidMain`, `jvmMain` 設定。
-- **:feature:service** (KMP Library Module)
-  - 負責網路請求 (Ktor/OkHttp)、HTML 解析 (Ksoup/Jsoup)、本地資料庫 (Room) 與 AnimeRepository。
-- **:desktop** (JVM Desktop Module)
-  - Desktop 端入口模組。
-- **:iosApp** (Xcode Project)
-  - iOS 端入口模組。
+## 2. 目標
 
-### 2. 遷移目標 (Migration Goals)
-1. **共享最大化 (Maximum Code Sharing)**：
-   - 將所有 UI 畫面、ViewModel、導航路由、DI (Koin)、資料庫 (Room KMP)、網路服務 (Ktor) 全部遷移至 **`commonMain`**。
-2. **多平台支援 (Multiplatform Targets)**：
-   - **Android** (Phone & TV / Android TV D-Pad 支援)
-   - **Desktop** (Windows / macOS / Linux JVM)
-   - **iOS** (iOS 15+ via Compose Multiplatform for iOS)
-3. **平台差異化處理 (Expect/Actual Abstraction)**：
-   - **影片播放器 (Video Player)**：Android (ExoPlayer) / Desktop (VLCj 或 Multiplatform Player) / iOS (AVPlayer)。
-   - **全螢幕與系統欄/方向控制**：Android SystemBar / Desktop Window control / iOS SafeArea。
+- 架構比照 JetBrains 現行範例：`shared`（KMP/CMP 共用模組）+
+  `androidApp` / `iosApp` / `desktopApp` 薄入口。只要 Android、iOS、Desktop。
+- 順序：Android 先過 → Android + iOS 都可編譯/運作 → 最後加 Desktop player
+  （Desktop player 實作等使用者提供指定方案網址後再整合，先預留抽象與入口）。
+- Parser 純 Kotlin（Ksoup），移除 Jsoup / Hson。
+- Library 逐步升級至 CMP 1.12 / 1.13 世代（1.10/1.11 起效能大幅提升），不一次跳。
+- 移除 buildSrc，版本統一由 `gradle/libs.versions.toml` 控制。
+- Compose compiler 採 Kotlin 統一版（Kotlin 2.0+ 內建 compose compiler plugin），
+  不回退早期「compiler 與 Kotlin 分開搭配」的舊制；歷史演進由逐步 commits 呈現。
+- iOS 以 GitHub Actions（macos runner）編譯驗證，並嘗試產出 IPA
+  （無簽名憑證時做 simulator/unsigned build 並打包 artifact，記錄限制）。
 
----
+## 3. 版本目標與相容性（2026-12-23 查證）
 
-## 二、 全局架構藍圖 (Target Architecture Diagram)
+| 項目 | 現況 | 目標世代 | 備註 |
+|---|---|---|---|
+| Gradle | 8.13 | 9.4.1 起，視 AGP 需求往上 | AGP 9.1 需 Gradle 9.3.1+；AGP 9.2 需 9.4.1+ |
+| AGP | 8.13.1 | 9.1.1 / 9.2 起 | AGP 9 禁止 `com.android.library` 與 `kotlin.multiplatform` 同模組，改 `com.android.kotlin.multiplatform.library` |
+| Kotlin | 2.2.0 | 逐步往 2.4.20 | CMP 1.13 要求 Kotlin 2.4.20 |
+| CMP | 1.9.0 | 1.10 → 1.11 → 1.12 → 1.13 分段 | 1.13 需 compileSdk 37.1、minSdk 24 |
+| KSP / Room / Koin / Ktor / Coil | 見 catalog | 隨 Kotlin/CMP 世代同步 | 每段查證相容性再升 |
 
-```mermaid
-graph TD
-    subgraph Platform Launchers [平台啟動層]
-        AndroidApp[":app (Android Runner)"]
-        DesktopApp[":desktop (JVM Runner)"]
-        IOSApp[":iosApp (Xcode Runner)"]
-    end
+原則：工具鏈一組一組升（Gradle+AGP、Kotlin+KSP、CMP+lifecycle/navigation），
+每組一個 commit、CI 過才進下一組；不追求一次到最新，追求每步可運作。
 
-    subgraph Common UI Layer [CMP 共享 UI 層 - :core]
-        AppUI["commonMain App()"]
-        Navigation["Multiplatform Navigation"]
-        Screens["Home / Detail / Tag / Feed / Favorite"]
-        ViewModels["KMP ViewModels (Lifecycle-aware)"]
-        FocusKit["Compose Multiplatform Focus System"]
-        CoilImage["Coil 3.x KMP Image Loading"]
-    end
+## 4. 逐步清單與驗收
 
-    subgraph Service Layer [KMP 資料與服務層 - :feature:service]
-        Repository["AnimeRepository"]
-        Network["Ktor Client + Ksoup HTML Parser"]
-        Database["Room Multiplatform (SQLite Bundled)"]
-    end
+驗收定義：該步 commit push 後，GitHub Actions 對應 job 全綠。
+Android job：`assembleDebug`。iOS job（加入後）：macos runner 編譯
+iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile。
 
-    subgraph Platform Impls [平台特化抽象 expect/actual]
-        PlayerExpect["expect class VideoPlayer"]
-        PlayerAndroid["actual ExoPlayer (Android)"]
-        PlayerDesktop["actual VLCj/Media (Desktop)"]
-        PlayerIOS["actual AVPlayer (iOS)"]
-    end
+### 階段 0：驗證基礎
+- [x] 自 main 開 `rewrite/cmp-stepwise`，加 Android CI（assembleDebug），baseline 通過
 
-    AndroidApp --> AppUI
-    DesktopApp --> AppUI
-    IOSApp --> AppUI
+### 階段 1：建置清理（不改行為）
+- [ ] 本規劃文件定版
+- [ ] 移除 buildSrc 死碼 + root build 註解殘留
+- [ ] 清理 repositories（移除 jcenter 等舊來源，保留 google/mavenCentral/gradlePluginPortal/jitpack 等必要者）
+- [ ] 清理 catalog 未使用條目（舊 Android Support、舊 compose compiler 殘留等），分批
 
-    AppUI --> Screens
-    Screens --> ViewModels
-    ViewModels --> Repository
-    Repository --> Network
-    Repository --> Database
+### 階段 2：工具鏈逐步升級
+- [ ] Gradle 8.13 → 9.4.1 + AGP 8.13.1 → 9.1.1/9.2（模組 plugin 調整：KMP library plugin、app built-in Kotlin 變化）
+- [ ] Kotlin 2.2.0 → 2.3.x → 2.4.20（KSP 同步）
+- [ ] CMP 1.9.0 → 1.10 → 1.11 → 1.12 → 1.13（lifecycle/navigation/compileSdk/minSdk 同步）
 
-    Screens --> PlayerExpect
-    PlayerExpect -.-> PlayerAndroid
-    PlayerExpect -.-> PlayerDesktop
-    PlayerExpect -.-> PlayerIOS
-```
+### 階段 3：淘汰 API 替換（Android 上先行，每項獨立 commit）
+- [ ] Accompanist insets → 官方 WindowInsets
+- [ ] Accompanist pager → Foundation Pager
+- [ ] Accompanist systemuicontroller → 官方做法
+- [ ] Material2 → Material3
+- [ ] ExoPlayer 2.15 → Media3
 
----
+### 階段 4：service 層進 commonMain
+- [ ] service 程式碼 androidMain → commonMain（參考 kmp_step 搬移）
+- [ ] Parser 純 Kotlin：Ksoup 取代 Jsoup/Hson，移除相關依賴
+- [ ] Ktor engine 分平台（Android/Desktop/iOS）
+- [ ] Room KMP（sqlite-bundled、KSP 分 target、DB 路徑 expect/actual）
+- [ ] Koin DI KMP 化
+- [ ] 加 iOS targets + iOS CI job（編譯 + 嘗試 IPA）
 
-## 三、 詳細遷移步驟規劃 (Step-by-Step Migration Plan)
+### 階段 5：UI 進 commonMain 與模組重組
+- [ ] UI/ViewModel/導航/theme/focuskit 進 commonMain
+- [ ] 模組重組為 shared + androidApp + iosApp + desktopApp（薄入口）
+- [ ] 平台差異 expect/actual：播放器、Toast、系統列、焦點/輸入
+- [ ] Android + iOS CI 全綠
 
----
+### 階段 6：Desktop
+- [ ] desktopApp 入口可編譯（CI desktop job）
+- [ ] Desktop player（等使用者提供方案網址後整合）
 
-### 階段一：Gradle 建置與依賴配置重構 (Infrastructure & Gradle Setup)
+### 階段 7：收尾
+- [ ] 規劃文件進度更新、README 更新
+- [ ] `--no-ff` merge 回 main（保留逐步 commits），確認 main CI 通過
 
-- [ ] **1.1 統一 `gradle/libs.versions.toml` 依賴版本**
-  - 確認 Compose Multiplatform (`1.9.0`)、Kotlin (`2.2.0`)、Koin (`4.1.1`)、Ktor (`3.3.1`)、Coil (`3.3.0`)、Room (`2.8.2`) 之 KMP 依賴全平台可用。
-- [ ] **1.2 重構 `:core/build.gradle.kts`**
-  - 開啟 `iosX64()`, `iosArm64()`, `iosSimulatorArm64()` Target。
-  - 配置 `cocoapods` 或 `XCFramework` 產出，以供 iOS 專案引用。
-  - 引入 `jetbrains.androidx.navigation:navigation-compose` 與 `jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose`。
-- [ ] **1.3 重構 `:feature:service/build.gradle.kts`**
-  - 開啟全平台 Target (`androidTarget`, `jvm`, `iosX64`, `iosArm64`, `iosSimulatorArm64`)。
-  - 設定 Room Multiplatform 與 `sqlite-bundled`。
+## 5. 決策記錄
 
----
+- 分支策略：單一 `rewrite/cmp-stepwise` 線性推進，每步小 commit；不 force-push。
+- Merge 方式：`--no-ff` merge commit 附結構化說明，保留每步 commit，
+  history 可逐段看出工具鏈與架構演進；不 squash。
+- Compose compiler：統一版（見第 2 節）。
+- 驗證：本機環境 Gradle daemon 受限，統一用 GitHub Actions；Android 先行，
+  iOS 用 macos runner，Desktop 用 ubuntu runner 編譯。
+- 既有 debug 簽名設定維持不動，避免破壞 CI；正式簽名不在本規劃範圍。
+- 遇到 library 無 KMP 版或平台限制：記錄於此，採最接近目標的替代方案繼續，
+  不停等。
 
-### 階段二：資料層與網路服務 KMP 遷移 (`:feature:service`)
+## 6. 進度記錄
 
-- [ ] **2.1 HTML 解析器遷移至 Ksoup**
-  - 將原本 Android 專用的 `JsoupHtmlParser` 替換為 `KsoupHtmlParser`（已放在 `commonMain`）。
-  - 移除對 `org.jsoup:jsoup` 在 `commonMain` 的直接依賴。
-- [ ] **2.2 Ktor Client 全平台引擎配置**
-  - 在 `HttpModule.kt` 設定 platform-specific engine (`OkHttp` for Android, `CIO`/`Java` for Desktop, `Darwin` for iOS)。
-- [ ] **2.3 Room 資料庫 KMP 遷移**
-  - 將 `AnimeDataBase` 與 `AnimeDao` 遷移至 `commonMain`。
-  - 使用 `Room.databaseBuilder` 配合 `expect/actual` 取得平台專屬資料庫路徑 (Android Context / Desktop User Home / iOS Documents Dir)。
-- [ ] **2.4 依賴注入 (Koin Module) KMP 化**
-  - 將 `DbModule` 與 `HttpModule` 調整為跨平台 Koin `module { }`。
-
----
-
-### 階段三：共享 UI 與 ViewModel 遷移至 `:core/commonMain`
-
-- [ ] **3.1 搬移與調整 UI 基礎組件 (Common Foundation)**
-  - 從 `:app` 搬移至 `:core/src/commonMain/`:
-    - `ui/theme/` (Color, Type, Theme, AppIcon)
-    - `ui/common/foundation/` (`TvTabBar`, `TvTitleGroup`, `TvEpisodeList`, `NetworkImage`, `FocusableButton`)
-    - `compose/focuskit/` (適應 Desktop 鍵盤與 iOS 觸控的焦點處理機制)
-- [ ] **3.2 搬移 ViewModel 至 KMP**
-  - 將 `HomeViewModel`, `DetailViewModel`, `TagViewModel`, `FeedViewModel`, `FavoriteViewModel`, `PlayerViewModel` 搬移至 `core/commonMain`。
-  - ViewModel 繼承自 `androidx.lifecycle.ViewModel` (KMP 版本)，並使用 `viewModelScope`。
-- [ ] **3.3 搬移 UI 畫面 (Scenes) 至 CMP**
-  - 搬移 `HomeScene`, `DetailScene`, `TagScene`, `FeedScene`, `FavoriteScene` 至 `core/commonMain`。
-  - 將 Android 特有 API（如 `Toast.makeText`）抽象化為 `expect/actual ToastUtils` 或共享 State 通知。
-- [ ] **3.4 路由與導航 (Multiplatform Navigation)**
-  - 遷移 `Router.kt` 與 `AppNavigator.kt` 至 `jetbrains.androidx.navigation.compose`。
-  - 在 `commonMain` 中提供根入口 `App()` Composable。
-
----
-
-### 階段四：影片播放器多平台抽象 (Video Player Expect/Actual Abstraction)
-
-- [ ] **4.1 建立通用播放器介面 (`commonMain`)**
-  - 定義 `VideoPlayerState`, `VideoPlayerAction`, `VideoPlayerSource`, `VideoPlayerController`。
-  - 定義 `@Composable expect fun VideoPlayer(controller: VideoPlayerController, modifier: Modifier)`。
-- [ ] **4.2 Android 平台實作 (`androidMain`)**
-  - `actual` 實現：包裝現有的 ExoPlayer / Media3 實作。
-- [ ] **4.3 Desktop 平台實作 (`jvmMain`)**
-  - `actual` 實現：整合 `vlcj` 或 `Chaintech Media Player` / Compose Media Player。
-- [ ] **4.4 iOS 平台實作 (`iosMain`)**
-  - `actual` 實現：基於 `UIKitView` 內嵌 `AVPlayerViewController` / `AVPlayer`。
-
----
-
-### 階段五：平台啟動端整合 (Launcher Integration)
-
-- [ ] **5.1 Android 啟動端 (`:app`)**
-  - `AnimeTvActivity.kt` 簡化為：
-    ```kotlin
-    class AnimeTvActivity : ComponentActivity() {
-        override fun onCreate(savedInstanceState: Bundle?) {
-            super.onCreate(savedInstanceState)
-            setContent {
-                App()
-            }
-        }
-    }
-    ```
-- [ ] **5.2 Desktop 啟動端 (`:desktop`)**
-  - `Main.kt` 簡化為：
-    ```kotlin
-    fun main() = application {
-        Window(onCloseRequest = ::exitApplication, title = "Compose Anime TV") {
-            App()
-        }
-    }
-    ```
-- [ ] **5.3 iOS 啟動端 (`:iosApp`)**
-  - 在 `:core/iosMain` 提供 `fun MainViewController(): UIViewController = ComposeUIViewController { App() }`。
-  - 在 Xcode `ContentView.swift` 中調用 `ComposeUIViewController`。
-
----
-
-### 階段六：測試驗證與效能優化 (Verification & Polishing)
-
-- [ ] **6.1 多平台編譯驗證 (Gradle Build Check)**
-  - 執行 `./gradlew :app:assembleDebug` (Android 構建驗證)
-  - 執行 `./gradlew :desktop:run` (Desktop 運行驗證)
-  - Xcode 構建驗證 (iOS 模擬器/真機)
-- [ ] **6.2 UI 與輸入控制驗證**
-  - **Android TV / Remote**：測試 D-Pad 方向鍵控制與焦點移動。
-  - **Desktop**：測試鍵盤方向鍵、Enter、Esc 鍵及滑鼠操作。
-  - **iOS**：測試手勢觸控、SafeArea 與回上一頁滑動手勢。
-- [ ] **6.3 播放器相容性測試**
-  - 驗證 Sakura / HLS 串流網址在各平台的播放流暢度與字幕/集數切換。
-
----
-
-## 四、 預期成果與檔案結構變更
-
-完成遷移後，主體邏輯將集中於 `:core` 與 `:feature:service` 的 `commonMain` 中：
-
-```
-compose-anime-tv/
-├── app/                      # Android 專屬啟動與權限設定 (極簡)
-├── desktop/                  # JVM Desktop 啟動與視窗設定 (極簡)
-├── iosApp/                   # iOS Xcode 專案與 AppDelegate/SwiftUI (極簡)
-├── core/
-│   └── src/
-│       ├── commonMain/       # 共享 UI (Scenes, ViewModels, Theme, Navigation, Components)
-│       ├── androidMain/      # Android Player (ExoPlayer), Context 專屬實現
-│       ├── jvmMain/          # Desktop Player, Swing/AWT 整合
-│       └── iosMain/          # iOS UIKitView, AVPlayer 整合
-├── feature/service/
-│   └── src/
-│       ├── commonMain/       # 共享 API (Ktor), 數據模型, Ksoup HTML, Room DB
-│       ├── androidMain/      # Room Android Driver
-│       ├── jvmMain/          # Room JVM Driver
-│       └── iosMain/          # Room Native Driver
-└── dcos/
-    └── cmp_kmp_migration_plan.md  # 本規劃文件
-```
+- 2026-12-23：baseline CI 通過（run 51113020434，assembleDebug）。
