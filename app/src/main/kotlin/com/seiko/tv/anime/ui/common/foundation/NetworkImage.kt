@@ -5,7 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import com.seiko.tv.anime.R
-import timber.log.Timber
+import co.touchlab.kermit.Logger
 @Composable
 fun NetworkImage(
   data: Any,
@@ -13,7 +13,7 @@ fun NetworkImage(
   contentScale: ContentScale = ContentScale.Crop,
   placeholder: @Composable (() -> Unit)? = null,
 ) {
-  Timber.tag("NetworkImage").d("Loading image with data: $data")
+  Logger.withTag("NetworkImage").d { "Loading image with data: $data" }
   AsyncImage(
     model = data,
     contentDescription = "",

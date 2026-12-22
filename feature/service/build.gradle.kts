@@ -55,6 +55,7 @@ kotlin {
             implementation(libs.ktor.client.logging)
 
             implementation(libs.ksoup)
+            implementation(libs.kermit)
 
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
@@ -67,7 +68,6 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.kotlinx.coroutines.android)
             implementation(libs.koin.android)
-            implementation(libs.timber)
 
             implementation(libs.androidx.room.runtime)
             implementation(libs.androidx.room.ktx)

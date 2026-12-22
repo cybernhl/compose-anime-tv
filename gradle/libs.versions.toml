@@ -30,7 +30,7 @@ koin = "4.1.1"
 ktor = "3.3.1"
 okhttp = "5.2.1"
 coil = "3.3.0"
-timber = "5.0.1"
+kermit = "2.2.1"
 room = "2.8.2"
 sqlite = "2.6.1"
 media3 = "1.11.2"
@@ -108,7 +108,7 @@ coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" 
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
 
-timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
 
 media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
 media3-exoplayer-dash = { module = "androidx.media3:media3-exoplayer-dash", version.ref = "media3" }

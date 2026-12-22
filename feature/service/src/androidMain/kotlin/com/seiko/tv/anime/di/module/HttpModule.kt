@@ -9,7 +9,7 @@ import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import org.koin.dsl.module
-import timber.log.Timber
+import co.touchlab.kermit.Logger
 val httpModule = module {
     single {
         val client = createHttpClient()
@@ -28,7 +28,7 @@ private fun createHttpClient(): HttpClient {
             level = LogLevel.ALL
             logger = object : Logger {
                 override fun log(message: String) {
-                    Timber.e(message)
+                    Logger.e { message }
                 }
             }
         }

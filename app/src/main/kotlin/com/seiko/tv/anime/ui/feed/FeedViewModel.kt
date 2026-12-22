@@ -8,13 +8,13 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.stateIn
-import timber.log.Timber
+import co.touchlab.kermit.Logger
 
 class FeedViewModel(
   repository: AnimeRepository
 ) : ViewModel() {
 
   val tabs: StateFlow<List<AnimeTab>> = repository.getTabs()
-    .catch { Timber.w(it, "Feed tabs error: ") }
+    .catch { Logger.w(it) { "Feed tabs error: " } }
     .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 }

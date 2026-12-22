@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
-import timber.log.Timber
+import co.touchlab.kermit.Logger
 
 class PlayerViewModel(
     uri: String,
@@ -21,7 +21,7 @@ class PlayerViewModel(
 
     val video: StateFlow<VideoPlayerSource?> = repository.getVideo(uri)
         .map { VideoPlayerSource.Network(it.playUrl) }
-        .catch { Timber.w(it, "Player animeVideo error: ") }
+        .catch { Logger.w(it) { "Player animeVideo error: " } }
         .stateIn(viewModelScope, SharingStarted.Lazily, null)
 }
 

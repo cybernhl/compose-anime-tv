@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
-import timber.log.Timber
+import co.touchlab.kermit.Logger
 
 class DetailViewModel(
   uri: String,
@@ -53,7 +53,7 @@ class DetailViewModel(
       }
     }
     .flowOn(ioDispatcher)
-    .catch { Timber.w(it, "Detail animeDetail error: ") }
+    .catch { Logger.w(it) { "Detail animeDetail error: " } }
     .stateIn(viewModelScope, SharingStarted.Lazily, DetailViewState.Empty)
 
   fun send(action: DetailViewAction) {

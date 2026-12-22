@@ -81,6 +81,7 @@ kotlin {
 //            implementation(libs.sqlite.bundled)
 //      implementation(libs.androidx.paging.compose)
 
+            implementation(libs.kermit)
             implementation(libs.kotlinx.atomicfu)
             implementation(project(":feature:service"))
 
@@ -95,7 +96,6 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.kotlinx.coroutines.android)
-            implementation(libs.timber)
             implementation(libs.koin.android)
 
         }

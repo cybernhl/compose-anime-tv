@@ -148,7 +148,7 @@ dependencies {
   implementation(libs.koin.compose.viewmodel)
   implementation(libs.koin.compose.viewmodel.navigation)
 
-  implementation(libs.timber)
+  implementation(libs.kermit)
 //    junit5()
 //    test()
 //    androidTest()

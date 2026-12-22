@@ -7,7 +7,7 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.crossfade
 import coil3.util.DebugLogger
 import org.koin.dsl.module
-import timber.log.Timber
+import co.touchlab.kermit.Logger
 import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
 internal val imageLoaderModule = module {
@@ -36,7 +36,7 @@ internal val imageLoaderModule = module {
         OkHttpClient.Builder()
             .addInterceptor { chain ->
                 val url = chain.request().url
-                Timber.tag("OkHttp-Coil").d("Fetching image from: %s", url)
+                Logger.withTag("OkHttp-Coil").d { "Fetching image from: $url" }
                 chain.proceed(chain.request())
             }
             .build()
