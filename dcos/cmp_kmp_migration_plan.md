@@ -27,8 +27,7 @@
 
 - 架構比照 JetBrains 現行範例：`shared`（KMP/CMP 共用模組）+
   `androidApp` / `iosApp` / `desktopApp` 薄入口。只要 Android、iOS、Desktop。
-- 順序：Android 先過 → Android + iOS 都可編譯/運作 → 最後加 Desktop player
-  （Desktop player 實作等使用者提供指定方案網址後再整合，先預留抽象與入口）。
+- 順序：Android 先過 → Android + iOS 都可編譯/運作 → 最後加 Desktop player。
 - Parser 純 Kotlin（Ksoup），移除 Jsoup / Hson。
 - Library 逐步升級至 CMP 1.12 / 1.13 世代（1.10/1.11 起效能大幅提升），不一次跳。
 - 移除 buildSrc，版本統一由 `gradle/libs.versions.toml` 控制。
@@ -60,10 +59,10 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] 自 main 開 `rewrite/cmp-stepwise`，加 Android CI（assembleDebug），baseline 通過
 
 ### 階段 1：建置清理（不改行為）
-- [ ] 本規劃文件定版
-- [ ] 移除 buildSrc 死碼 + root build 註解殘留
-- [ ] 清理 repositories（移除 jcenter 等舊來源，保留 google/mavenCentral/gradlePluginPortal/jitpack 等必要者）
-- [ ] 清理 catalog 未使用條目（舊 Android Support、舊 compose compiler 殘留等），分批
+- [x] 本規劃文件定版
+- [x] 移除 buildSrc 死碼 + root build 註解殘留
+- [x] 清理 repositories（移除 jcenter 等舊來源，保留 google/mavenCentral/gradlePluginPortal/jitpack 等必要者）
+- [x] 清理 catalog 未使用條目（舊 Android Support、舊 compose compiler 殘留等）
 
 ### 階段 2：工具鏈逐步升級
 - [ ] Gradle 8.13 → 9.4.1 + AGP 8.13.1 → 9.1.1/9.2（模組 plugin 調整：KMP library plugin、app built-in Kotlin 變化）
@@ -93,17 +92,30 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 
 ### 階段 6：Desktop
 - [ ] desktopApp 入口可編譯（CI desktop job）
-- [ ] Desktop player（等使用者提供方案網址後整合）
+- [ ] Desktop player 整合（見第 5 節 player 決策）
 
 ### 階段 7：收尾
 - [ ] 規劃文件進度更新、README 更新
-- [ ] `--no-ff` merge 回 main（保留逐步 commits），確認 main CI 通過
+- [ ] 完工回報，待使用者 review OK 後才 merge 回 main（保留逐步 commits、不 squash），
+      merge 後刪掉其他分支（feature/kmp、kmp_step、rewrite/cmp-stepwise），只留 main，
+      並確認 main CI 通過。merge 與刪分支不在自動執行範圍。
 
 ## 5. 決策記錄
 
 - 分支策略：單一 `rewrite/cmp-stepwise` 線性推進，每步小 commit；不 force-push。
-- Merge 方式：`--no-ff` merge commit 附結構化說明，保留每步 commit，
-  history 可逐段看出工具鏈與架構演進；不 squash。
+- Merge 方式：完工待使用者 review OK 後才 merge；保留每步 commit、不 squash，
+  history 可逐段看出工具鏈與架構演進。merge 後刪其他分支，只留 main。
+- Player（兩層，分清介面與引擎）：
+  - 介面層：`cybernhl/ComposeMultiplatformMediaPlayer`（fork Chaintech 後重建
+    interface/處理層），`:media_player` KMP library，Desktop 原 vlcj 部分已改為
+    使用者自己的 JavaCV 引擎。優先以 JitPack 依賴
+    `com.github.cybernhl.ComposeMultiplatformMediaPlayer:media_player:1.0.58`
+    （或更新 tag）；相容性卡住時改 submodule/composite build 引原始碼修改。
+  - 引擎層：`CMingTseng/JavaCvPlayer`，借鑒 ExoPlayer/Media3 的 API 設計，
+    JavaCV/FFmpeg 核心。打包只取播放功能：JavaCV 只留 FFmpeg 部分，
+    Gradle 排除 OpenCV 等不需要的 bytedeco 模組與 classifier，避免包體膨脹。
+  - 整合順序：先在 Android 升級 Media3 驗證播放流程（本專案原為 ExoPlayer），
+    Android+iOS 可動後再接 Desktop player。README 多為 fork 原文，以 code 為準。
 - Compose compiler：統一版（見第 2 節）。
 - 驗證：本機環境 Gradle daemon 受限，統一用 GitHub Actions；Android 先行，
   iOS 用 macos runner，Desktop 用 ubuntu runner 編譯。
@@ -114,3 +126,5 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 ## 6. 進度記錄
 
 - 2026-12-23：baseline CI 通過（run 51113020434，assembleDebug）。
+- 2026-12-23：規劃文件定版、移除 buildSrc、CI docs-only 略過（run 51115093999 通過）。
+- 2026-12-23：repositories 與 catalog 清理完成，待 CI 驗證。
