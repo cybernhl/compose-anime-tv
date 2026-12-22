@@ -2,7 +2,7 @@
 # Toolchain
 agp = "9.2.1"
 kotlin = "2.2.20"
-ksp = "2.2.20-2.0.4"
+ksp = "2.3.16"
 
 # Kotlin libraries
 kotlinx-coroutines = "1.10.2"
