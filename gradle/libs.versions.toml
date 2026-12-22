@@ -20,10 +20,10 @@ androidx-paging = "3.3.6"
 compose-bom = "2025.10.00"
 androidx-compose = "1.9.3"
 androidx-compose-material3 = "1.4.0"
-jetbrains-compose-multiplatform = "1.11.1"
+jetbrains-compose-multiplatform = "1.12.2"
 jetbrains-compose-hot-reload = "1.0.0-rc02"
-jetbrains-lifecycle = "2.10.0"
-jetbrains-navigation = "2.9.2"
+jetbrains-lifecycle = "2.11.0"
+jetbrains-navigation = "2.10.0"
 
 # Third party
 koin = "4.1.1"
