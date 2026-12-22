@@ -68,7 +68,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] Kotlin 2.2.0 → 2.2.20（AGP 9 / CMP 1.10 前置）
 - [ ] Gradle 8.13 → 9.4.1 + AGP 8.13.1 → 9.2.1（core/service 改 com.android.kotlin.multiplatform.library + androidLibrary DSL、app 改 built-in Kotlin）
 - [ ] Kotlin 2.2.0 → 2.3.x → 2.4.20（KSP 同步）
-- [ ] CMP 1.9.0 → 1.10 → 1.11 → 1.12 → 1.13（lifecycle/navigation/compileSdk/minSdk 同步）
+- [ ] CMP 1.9.0 → 1.10.3（AGP 9 相容所需）→ 1.11 → 1.12 → 1.13（lifecycle/navigation/compileSdk/minSdk 同步）
 
 ### 階段 3：淘汰 API 替換（Android 上先行，每項獨立 commit）
 - [ ] Accompanist insets → 官方 WindowInsets
