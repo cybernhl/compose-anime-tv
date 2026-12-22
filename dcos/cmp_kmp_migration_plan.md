@@ -66,7 +66,7 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 
 ### 階段 2：工具鏈逐步升級
 - [x] Kotlin 2.2.0 → 2.2.20（AGP 9 / CMP 1.10 前置）
-- [ ] Gradle 8.13 → 9.4.1 + AGP 8.13.1 → 9.2.1（core/service 改 com.android.kotlin.multiplatform.library + androidLibrary DSL、app 改 built-in Kotlin）
+- [x] Gradle 8.13 → 9.4.1 + AGP 8.13.1 → 9.1.1（core/service 改 com.android.kotlin.multiplatform.library + androidLibrary DSL、app 改 built-in Kotlin；AGP 9.2.1 因 CMP 1.9 資源 plugin 不相容先用 9.1.1，CMP 升上來後再評估）
 - [ ] Kotlin 2.2.0 → 2.3.x → 2.4.20（KSP 同步）
 - [ ] CMP 1.9.0 → 1.10.3（AGP 9 相容所需）→ 1.11 → 1.12 → 1.13（lifecycle/navigation/compileSdk/minSdk 同步）
 
@@ -130,4 +130,4 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - 2026-12-23：規劃文件定版、移除 buildSrc、CI docs-only 略過（run 51115093999 通過）。
 - 2026-12-23：repositories 與 catalog 清理完成，CI 通過（run 51116449494）。階段 1 完成。
 - 2026-12-23：Kotlin 2.2.0 → 2.2.20、KSP 同步，CI 通過（run 51117642245）。
-- 2026-12-23：Gradle 9.4.1 + AGP 9.2.1 升級進行中（KMP library plugin、built-in Kotlin）。
+- 2026-12-23：Gradle 9.4.1 + AGP 9.1.1 + CMP 1.10.3 + KSP 2.3.16 升級完成，CI 通過（run 51121228832）。過程中修：KSP built-in Kotlin 相容、CMP 1.9 資源 plugin 與 AGP 9 不相容、KSP common 設定改 kspAndroid。
