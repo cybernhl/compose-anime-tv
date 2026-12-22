@@ -1,12 +1,12 @@
 [versions]
 # Toolchain
 agp = "9.1.1"
-kotlin = "2.3.20"
+kotlin = "2.4.20"
 ksp = "2.3.16"
 
 # Kotlin libraries
-kotlinx-coroutines = "1.10.2"
-kotlinx-serialization = "1.10.0"
+kotlinx-coroutines = "1.11.0"
+kotlinx-serialization = "1.11.0"
 atomicfu = "0.29.0"
 
 # AndroidX
