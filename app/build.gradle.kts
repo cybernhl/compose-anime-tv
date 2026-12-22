@@ -137,9 +137,6 @@ dependencies {
   implementation(libs.jetbrains.androidx.lifecycle.viewmodel.compose  )
   implementation(libs.jetbrains.androidx.lifecycle.runtime.compose )
 
-  implementation(libs.google.accompanist.insets)
-  implementation(libs.google.accompanist.systemuicontroller)
-  implementation(libs.google.accompanist.pager )
 
 
   implementation(libs.coil)

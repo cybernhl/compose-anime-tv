@@ -67,13 +67,14 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 ### 階段 2：工具鏈逐步升級
 - [x] Kotlin 2.2.0 → 2.2.20（AGP 9 / CMP 1.10 前置）
 - [x] Gradle 8.13 → 9.4.1 + AGP 8.13.1 → 9.1.1（core/service 改 com.android.kotlin.multiplatform.library + androidLibrary DSL、app 改 built-in Kotlin；AGP 9.2.1 因 CMP 1.9 資源 plugin 不相容先用 9.1.1，CMP 升上來後再評估）
-- [ ] Kotlin 2.2.0 → 2.3.x → 2.4.20（KSP 同步）
+- [x] Kotlin 2.2.20 → 2.3.20
+- [ ] Kotlin 2.3.20 → 2.4.20（CMP 1.13 前置）
 - [ ] CMP 1.9.0 → 1.10.3（AGP 9 相容所需）→ 1.11 → 1.12 → 1.13（lifecycle/navigation/compileSdk/minSdk 同步）
 
 ### 階段 3：淘汰 API 替換（Android 上先行，每項獨立 commit）
-- [ ] Accompanist insets → 官方 WindowInsets
-- [ ] Accompanist pager → Foundation Pager
-- [ ] Accompanist systemuicontroller → 官方做法
+- [x] Accompanist insets → 官方 WindowInsets
+- [x] Accompanist pager → Foundation Pager（userScrollEnabled=false 取代拖曳吞噬 hack）
+- [x] Accompanist systemuicontroller → WindowCompat 官方做法
 - [ ] Material2 → Material3
 - [ ] ExoPlayer 2.15 → Media3
 

@@ -1,6 +1,5 @@
 package com.seiko.tv.anime.ui.feed
 
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.MaterialTheme
@@ -18,17 +17,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusOrder
 import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.input.pointer.pointerInput
-import com.google.accompanist.insets.statusBarsPadding
-import com.google.accompanist.pager.ExperimentalPagerApi
-import com.google.accompanist.pager.HorizontalPager
-import com.google.accompanist.pager.rememberPagerState
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import com.seiko.tv.anime.ui.common.SetSystemBarColor
 import com.seiko.tv.anime.ui.common.foundation.LoadingState
 import com.seiko.tv.anime.ui.common.foundation.TvTabBar
 import org.koin.compose.viewmodel.koinViewModel
 
-@OptIn(ExperimentalPagerApi::class)
 @Composable
 fun FeedScene() {
   SetSystemBarColor()
@@ -46,7 +42,7 @@ fun FeedScene() {
 
   val tabFocusRequester = remember { FocusRequester() }
 
-  val pagerState = rememberPagerState()
+  val pagerState = rememberPagerState(pageCount = { tabs.size })
   val pagerFocusRequesters = remember(tabs) { List(tabs.size) { FocusRequester() } }
 
   Surface(color = MaterialTheme.colors.background) {
@@ -65,22 +61,15 @@ fun FeedScene() {
       )
 
       HorizontalPager(
-        count = tabs.size,
+        state = pagerState,
+        userScrollEnabled = false,
         modifier = Modifier
           .onFocusChanged {
             if (it.isFocused) isTabFocused = false
           }
           .focusTarget(),
-        state = pagerState,
       ) { index ->
-        // ≈ dragEnabled = false
-        // @see https://github.com/google/accompanist/issues/756#issuecomment-953610678
-        Box(
-          modifier = Modifier
-            .pointerInput(Unit) {
-              detectDragGestures { _, _ -> }
-            }
-        ) {
+        Box {
           FeedAnimePage(
             tabs[index],
             modifier = Modifier

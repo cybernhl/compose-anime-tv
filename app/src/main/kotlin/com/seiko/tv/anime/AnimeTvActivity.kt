@@ -13,7 +13,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.core.view.WindowCompat
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
-import com.google.accompanist.insets.ProvideWindowInsets
 import com.seiko.compose.focuskit.handleBack
 import com.seiko.tv.anime.ui.composer.navigation.AppNavigator
 import com.seiko.tv.anime.ui.composer.navigation.AppNavigatorImpl
@@ -50,17 +49,15 @@ class AnimeTvActivity : ComponentActivity(), AndroidScopeComponent, DoubleBackPr
         }
         setContent {
             AnimeTvTheme {
-                ProvideWindowInsets {
-                    CompositionLocalProvider(
+                CompositionLocalProvider(
                         LocalAppNavigator provides appNavigator,
                         LocalIndication provides NoRippleIndication,
                         LocalDensity provides autoSizeDensity(this@AnimeTvActivity, 480)
                     ) {
-                        Box(Modifier.handleBack { onBackPressed() }) {
-                            Router(appNavigator)
+                    Box(Modifier.handleBack { onBackPressed() }) {
+                        Router(appNavigator)
 
-                            ToastScreenComponent()
-                        }
+                        ToastScreenComponent()
                     }
                 }
             }
