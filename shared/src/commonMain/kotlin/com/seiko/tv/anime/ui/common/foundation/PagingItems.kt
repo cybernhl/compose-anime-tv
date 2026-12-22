@@ -10,6 +10,7 @@ import androidx.paging.CombinedLoadStates
 import androidx.paging.LoadState
 import androidx.paging.LoadStates
 import androidx.paging.PagingData
+import androidx.paging.PagingDataEvent
 import androidx.paging.PagingDataPresenter
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
@@ -21,7 +22,11 @@ import kotlinx.coroutines.flow.collectLatest
  */
 class PagingItems<T : Any> internal constructor() {
 
-  private val presenter = PagingDataPresenter<T>()
+  private val presenter = object : PagingDataPresenter<T>() {
+    override suspend fun presentPagingDataEvent(event: PagingDataEvent<T>) {
+      itemCount = snapshot().size
+    }
+  }
 
   var itemCount: Int by mutableStateOf(0)
     private set
@@ -59,7 +64,7 @@ class PagingItems<T : Any> internal constructor() {
 
   internal suspend fun observeLoadState() {
     presenter.loadStateFlow.collect { states ->
-      loadState = states
+      if (states != null) loadState = states
       itemCount = presenter.snapshot().size
     }
   }

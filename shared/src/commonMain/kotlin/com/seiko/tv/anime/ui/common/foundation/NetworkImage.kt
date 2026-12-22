@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
-import com.seiko.tv.anime.R
 import co.touchlab.kermit.Logger
 @Composable
 fun NetworkImage(

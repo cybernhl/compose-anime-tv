@@ -7,6 +7,7 @@ import androidx.navigation.NavDeepLink
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.savedstate.read
 import com.seiko.tv.anime.ui.detail.DetailScene
 import com.seiko.tv.anime.ui.favorite.FavoriteScene
 import com.seiko.tv.anime.ui.feed.FeedScene
@@ -45,7 +46,7 @@ sealed class Router(val route: String) {
       // 路由模式供 NavGraphBuilder 使用
       const val route = "/detail?uri={uri}"
       fun getUri(entry: NavBackStackEntry): String {
-        return entry.arguments?.getString("uri")?.decodeUrl() ?: ""
+        return entry.arguments?.read { if (contains("uri")) getString("uri") else null }?.decodeUrl() ?: ""
       }
     }
   }
@@ -54,7 +55,7 @@ sealed class Router(val route: String) {
     companion object {
       const val route = "/player?uri={uri}"
       fun getUri(entry: NavBackStackEntry): String {
-        return entry.arguments?.getString("uri")?.decodeUrl() ?: ""
+        return entry.arguments?.read { if (contains("uri")) getString("uri") else null }?.decodeUrl() ?: ""
       }
     }
   }
@@ -63,7 +64,7 @@ sealed class Router(val route: String) {
     companion object {
       const val route = "/tagpage?uri={uri}"
       fun getUri(entry: NavBackStackEntry): String {
-        return entry.arguments?.getString("uri")?.decodeUrl() ?: ""
+        return entry.arguments?.read { if (contains("uri")) getString("uri") else null }?.decodeUrl() ?: ""
       }
     }
   }
@@ -86,7 +87,7 @@ sealed class Router(val route: String) {
 //    companion object {
 //      const val route = "/detail?uri={uri}"
 //      fun getUri(entry: NavBackStackEntry): String {
-//        return entry.arguments?.getString("uri")?.decodeUrl() ?: ""
+//        return entry.arguments?.read { if (contains("uri")) getString("uri") else null }?.decodeUrl() ?: ""
 //      }
 //      operator fun invoke(uri: String): String {
 //        return route.replace("{uri}", uri.encodeUrl())
@@ -98,7 +99,7 @@ sealed class Router(val route: String) {
 //    companion object {
 //      const val route = "/player?uri={uri}"
 //      fun getUri(entry: NavBackStackEntry): String {
-//        return entry.arguments?.getString("uri")?.decodeUrl() ?: ""
+//        return entry.arguments?.read { if (contains("uri")) getString("uri") else null }?.decodeUrl() ?: ""
 //      }
 //      operator fun invoke(uri: String): String {
 //        return route.replace("{uri}", uri.encodeUrl())
@@ -116,7 +117,7 @@ sealed class Router(val route: String) {
 //    companion object {
 //      const val route = "/tagpage?uri={uri}"
 //      fun getUri(entry: NavBackStackEntry): String {
-//        return entry.arguments?.getString("uri")?.decodeUrl() ?: ""
+//        return entry.arguments?.read { if (contains("uri")) getString("uri") else null }?.decodeUrl() ?: ""
 //      }
 //      operator fun invoke(uri: String): String {
 //        return route.replace("{uri}", uri.encodeUrl())

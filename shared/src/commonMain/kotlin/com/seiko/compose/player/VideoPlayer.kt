@@ -48,11 +48,19 @@ fun rememberVideoPlayerController(player: PlatformPlayer): VideoPlayerController
   val controller = rememberSaveable(
     player, coroutineScope,
     saver = listSaver<DefaultVideoPlayerController, Any>(
-      save = { VideoPlayerStateSaver.run { save(it.currentState) } ?: emptyList() },
-      restore = {
+      save = { controller ->
+        val state = controller.currentState
+        listOf<Any>(
+          state.isPlaying, state.controlsVisible, state.controlsEnabled,
+          state.duration, state.currentPosition, state.bufferedPosition,
+          state.videoSize.first, state.videoSize.second,
+          state.playbackState.name, state.seekDirection.name,
+        )
+      },
+      restore = { values ->
         DefaultVideoPlayerController(
           player = player,
-          initialState = VideoPlayerStateSaver.restore(it) ?: VideoPlayerState(),
+          initialState = VideoPlayerStateSaver.restore(values) ?: VideoPlayerState(),
           coroutineScope = coroutineScope
         )
       }
