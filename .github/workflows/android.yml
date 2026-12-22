@@ -41,7 +41,25 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Assemble debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleDebug --stacktrace --console=plain 2>&1 | tee build.log
+
+      - name: Surface build errors as annotations
+        if: failure()
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, re
+          log = pathlib.Path("build.log").read_text(errors="replace") if pathlib.Path("build.log").exists() else ""
+          lines = log.splitlines()
+          picked = []
+          for i, line in enumerate(lines):
+              if re.search(r"(^e: |error:|What went wrong|FAILURE:|Could not|Unresolved reference|incompatible|requires)", line):
+                  picked.extend(lines[i:i+3])
+          text = "\n".join(picked[-60:]) or "\n".join(lines[-60:])
+          text = text.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D")[:6000]
+          print(f"::error::{text}")
+          PYEOF
 
       - name: Upload debug APK
         if: success()
