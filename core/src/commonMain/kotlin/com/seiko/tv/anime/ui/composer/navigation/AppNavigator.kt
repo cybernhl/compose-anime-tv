@@ -1,9 +1,9 @@
 package com.seiko.tv.anime.ui.composer.navigation
 
-import android.app.Activity
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.ComposeNavigator
-import androidx.navigation.compose.DialogNavigator
+import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
 
 interface AppNavigator {
@@ -16,12 +16,7 @@ interface AppNavigator {
   val navController: NavHostController
 }
 
-class AppNavigatorImpl(activity: Activity) : AppNavigator {
-
-  override val navController = NavHostController(activity).apply {
-    navigatorProvider.addNavigator(ComposeNavigator())
-    navigatorProvider.addNavigator(DialogNavigator())
-  }
+class AppNavigatorImpl(override val navController: NavHostController) : AppNavigator {
 
   override fun push(route: String, isSingleTop: Boolean): Boolean {
     navController.navigate(
@@ -33,11 +28,16 @@ class AppNavigatorImpl(activity: Activity) : AppNavigator {
     return true
   }
 
-  @OptIn(ExperimentalStdlibApi::class)
   override fun pop(): Boolean {
     if (navController.previousBackStackEntry != null) {
       return navController.popBackStack()
     }
     return false
   }
+}
+
+@Composable
+fun rememberAppNavigator(): AppNavigator {
+  val navController = rememberNavController()
+  return remember(navController) { AppNavigatorImpl(navController) }
 }

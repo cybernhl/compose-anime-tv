@@ -18,8 +18,8 @@ fun getFocusDirection(keyEvent: KeyEvent): FocusDirection? {
     Key.DirectionLeft -> FocusDirection.Left
     Key.DirectionUp -> FocusDirection.Up
     Key.DirectionDown -> FocusDirection.Down
-    Key.DirectionCenter, Key.Enter -> FocusDirection.Enter
-    Key.Back -> FocusDirection.Exit
+    Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> FocusDirection.Enter
+    Key.Back, Key.Escape -> FocusDirection.Exit
     else -> null
   }
 }

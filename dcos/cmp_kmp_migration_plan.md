@@ -87,9 +87,9 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] service 加 iOS targets + iOS CI job（macos 編譯驗證；IPA 待 iosApp 階段）
 
 ### 階段 5：UI 進 commonMain 與模組重組
-- [ ] UI/ViewModel/導航/theme/focuskit 進 commonMain
+- [x] UI/ViewModel/導航/theme/focuskit 進 commonMain（core 為共享 UI 模組，AnimeTvAppContent 為三平台共用入口）
 - [ ] 模組重組為 shared + androidApp + iosApp + desktopApp（薄入口）
-- [ ] 平台差異 expect/actual：播放器、Toast、系統列、焦點/輸入
+- [x] 平台差異 expect/actual：播放器（Android Media3；iOS/Desktop stub）、Toast（共用 overlay）、系統列、焦點/輸入（focuskit 共用 + Escape 等鍵位）
 - [ ] Android + iOS CI 全綠
 
 ### 階段 6：Desktop

@@ -3,8 +3,7 @@ package com.seiko.tv.anime
 import android.app.Application
 import android.content.Context
 import com.seiko.tv.anime.di.appModules
-import com.seiko.tv.anime.di.commonModules
-import com.seiko.tv.anime.di.serviceModules
+import com.seiko.tv.anime.di.sharedModules
 import me.weishu.reflection.Reflection
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -23,7 +22,7 @@ class AnimeTvApp : Application() {
     startKoin {
       androidLogger(if (BuildConfig.DEBUG) Level.ERROR else Level.NONE)
       androidContext(this@AnimeTvApp)
-      modules(commonModules + serviceModules + appModules)
+      modules(sharedModules + appModules)
     }
   }
 }

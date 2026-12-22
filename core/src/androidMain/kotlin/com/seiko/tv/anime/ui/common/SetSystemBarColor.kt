@@ -14,9 +14,9 @@ import androidx.core.view.WindowCompat
  * 配置状态栏
  */
 @Composable
-fun SetSystemBarColor(
-  color: Color = Color.Transparent,
-  useDarkIcons: Boolean = MaterialTheme.colorScheme.background.luminance() > 0.5f
+actual fun SetSystemBarColor(
+  color: Color,
+  useDarkIcons: Boolean
 ) {
   val view = LocalView.current
   SideEffect {

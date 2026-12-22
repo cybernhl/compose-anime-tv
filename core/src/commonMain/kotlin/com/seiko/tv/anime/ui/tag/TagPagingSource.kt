@@ -15,10 +15,11 @@ class TagPagingSource(
   override suspend fun load(params: LoadParams<Int>): LoadResult<Int, AnimeTagPageItem> {
     val page = params.key ?: 1
     return try {
+      val animes = repository.getTags(if (page == 1) url else "$url$page.html").animes
       LoadResult.Page(
-        data = repository.getTags(if (page == 1) url else "$url$page.html").animes,
+        data = animes,
         prevKey = if (page <= 1) null else page - 1,
-        nextKey = page + 1
+        nextKey = if (animes.isEmpty()) null else page + 1
       )
     } catch (e: Exception) {
       LoadResult.Error(e)
