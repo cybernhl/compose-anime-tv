@@ -1,6 +1,5 @@
 plugins {
   id("com.android.application")
-  kotlin("android")
   alias(libs.plugins.kotlin.parcelize)
   alias(libs.plugins.ksp)
   alias(libs.plugins.jetbrains.compose)
@@ -59,16 +58,8 @@ android {
     targetCompatibility = JavaVersion.VERSION_11
   }
 
-  kotlinOptions {
-    jvmTarget = JavaVersion.VERSION_11.toString()
-    allWarningsAsErrors = false
-    freeCompilerArgs = listOf(
-      "-Xopt-in=kotlin.RequiresOptIn",
-      "-Xallow-unstable-dependencies"
-    )
-  }
 
-  packagingOptions {
+  packaging {
     resources {
       excludes.addAll(
         listOf(
@@ -90,6 +81,16 @@ android {
         )
       )
     }
+  }
+}
+
+kotlin {
+  compilerOptions {
+    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+    freeCompilerArgs.addAll(
+      "-Xopt-in=kotlin.RequiresOptIn",
+      "-Xallow-unstable-dependencies"
+    )
   }
 }
 

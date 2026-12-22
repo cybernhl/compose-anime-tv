@@ -65,7 +65,8 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - [x] 清理 catalog 未使用條目（舊 Android Support、舊 compose compiler 殘留等）
 
 ### 階段 2：工具鏈逐步升級
-- [ ] Gradle 8.13 → 9.4.1 + AGP 8.13.1 → 9.1.1/9.2（模組 plugin 調整：KMP library plugin、app built-in Kotlin 變化）
+- [x] Kotlin 2.2.0 → 2.2.20（AGP 9 / CMP 1.10 前置）
+- [ ] Gradle 8.13 → 9.4.1 + AGP 8.13.1 → 9.2.1（core/service 改 com.android.kotlin.multiplatform.library + androidLibrary DSL、app 改 built-in Kotlin）
 - [ ] Kotlin 2.2.0 → 2.3.x → 2.4.20（KSP 同步）
 - [ ] CMP 1.9.0 → 1.10 → 1.11 → 1.12 → 1.13（lifecycle/navigation/compileSdk/minSdk 同步）
 
@@ -128,4 +129,5 @@ iosSimulatorArm64 並嘗試打包。Desktop job（加入後）：desktop compile
 - 2026-12-23：baseline CI 通過（run 51113020434，assembleDebug）。
 - 2026-12-23：規劃文件定版、移除 buildSrc、CI docs-only 略過（run 51115093999 通過）。
 - 2026-12-23：repositories 與 catalog 清理完成，CI 通過（run 51116449494）。階段 1 完成。
-- 2026-12-23：Kotlin 2.2.0 → 2.2.20、KSP 同步（AGP 9 / CMP 1.10 的前置版本）。
+- 2026-12-23：Kotlin 2.2.0 → 2.2.20、KSP 同步，CI 通過（run 51117642245）。
+- 2026-12-23：Gradle 9.4.1 + AGP 9.2.1 升級進行中（KMP library plugin、built-in Kotlin）。

@@ -6,12 +6,10 @@ import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.jetbrains.compose)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.jetbrains.compose.hot.reload)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
 }
 
 group = "com.seiko.tv.anime"
@@ -31,13 +29,12 @@ kotlin {
         }
     }
 
-    androidTarget {
-        compilations.all {
-            compileTaskProvider.configure {
-                compilerOptions {
-                    jvmTarget.set(JvmTarget.JVM_1_8)
-                }
-            }
+    androidLibrary {
+        namespace = "com.seiko.tv.anime.core"
+        compileSdk = 36
+        minSdk = 21
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
         }
     }
 
@@ -113,57 +110,6 @@ kotlin {
     }
 }
 
-android {
-    namespace = "com.seiko.tv.anime"
-    lint {
-        warningsAsErrors = true
-        abortOnError = true
-        disable.addAll(
-            listOf(
-                "MissingTranslation",
-                "ExtraTranslation",
-                "TypographyEllipsis",
-                "UnspecifiedImmutableFlag",
-                "UnusedResources",
-                "TypographyDashes"
-            )
-        )
-    }
-
-    buildFeatures {
-        buildConfig = false
-        compose = true
-    }
-
-    compileSdk = 36
-    defaultConfig {
-        minSdk = 21
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles("consumer-rules.pro")
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-
-    packaging {
-        resources {
-            excludes += "META-INF/*"
-            excludes += "META-INF/INDEX.LIST"
-            excludes += "META-INF/*.kotlin_module"
-            excludes += "META-INF/LICENSE"
-            excludes += "META-INF/LICENSE.txt"
-            excludes += "META-INF/NOTICE"
-            excludes += "META-INF/io.netty.versions.properties"
-            excludes += "META-INF/AL2.0"
-            excludes += "META-INF/LGPL2.1"
-        }
-    }
-}
-
-dependencies {
-}
 
 compose.resources {
     publicResClass = true

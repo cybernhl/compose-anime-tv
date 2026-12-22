@@ -6,7 +6,7 @@ import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.room)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
@@ -28,16 +28,14 @@ kotlin {
             }
         }
     }
-    androidTarget {
-        compilations.all {
-            compileTaskProvider.configure {
-                compilerOptions {
-                    jvmTarget.set(JvmTarget.JVM_1_8)
-                }
-            }
+    androidLibrary {
+        namespace = "com.seiko.tv.anime.feature.service"
+        compileSdk = 36
+        minSdk = 21
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
         }
     }
-    val xcfName = "service"
 
     sourceSets {
         all {
@@ -100,54 +98,6 @@ room {
 //    arg("KOIN_DEFAULT_MODULE", "true")
 //    arg("room.schemaLocation", "$projectDir/schemas")
 //}
-
-android {
-    namespace = "com.seiko.tv.anime.feature.service"
-    compileSdk = 36
-    lint {
-        warningsAsErrors = true
-        abortOnError = true
-        disable.addAll(
-            listOf(
-                "MissingTranslation",
-                "ExtraTranslation",
-                "TypographyEllipsis",
-                "UnspecifiedImmutableFlag",
-                "UnusedResources",
-                "TypographyDashes"
-            )
-        )
-    }
-
-    buildFeatures {
-        buildConfig = true
-    }
-
-    defaultConfig {
-        minSdk = 21
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles("consumer-rules.pro")
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-
-    packaging {
-        resources {
-            excludes += "META-INF/*"
-            excludes += "META-INF/INDEX.LIST"
-            excludes += "META-INF/*.kotlin_module"
-            excludes += "META-INF/LICENSE"
-            excludes += "META-INF/LICENSE.txt"
-            excludes += "META-INF/NOTICE"
-            excludes += "META-INF/io.netty.versions.properties"
-            excludes += "META-INF/AL2.0"
-            excludes += "META-INF/LGPL2.1"
-        }
-    }
-}
 
 dependencies {
     ksp(libs.androidx.room.compiler)
