@@ -114,9 +114,11 @@ private fun EpisodeItem(
   modifier: Modifier = Modifier,
 ) {
   val scale by animateFloatAsState(if (isFocused) 1.2f else 1f)
+  val containerColor = if (isFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
+  val textColor = if (isFocused) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
   Text(
     text = episode.title,
-    color = MaterialTheme.colorScheme.onSurface,
+    color = textColor,
     modifier = modifier
       .scale(scale)
       .padding(MaterialTheme.uiValue.paddingHorizontalSmall)
@@ -124,7 +126,7 @@ private fun EpisodeItem(
         if (isFocused) MaterialTheme.uiValue.elevation else 0.dp,
         MaterialTheme.shapes.medium
       )
-      .background(MaterialTheme.colorScheme.surface, MaterialTheme.shapes.medium)
+      .background(containerColor, MaterialTheme.shapes.medium)
       .padding(
         horizontal = MaterialTheme.uiValue.paddingHorizontal,
         vertical = MaterialTheme.uiValue.paddingVertical

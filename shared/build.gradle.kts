@@ -95,6 +95,7 @@ kotlin {
             implementation(libs.androidx.room.paging)
             implementation(libs.sqlite.bundled)
             implementation(libs.androidx.paging.common)
+            implementation(libs.chaintech.media.player)
         }
 
         commonTest.dependencies {

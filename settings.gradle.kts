@@ -20,6 +20,7 @@ dependencyResolutionManagement {
         // FreeReflection / Hson (to be removed in later steps) and the
         // Desktop player libraries are published via JitPack.
         maven(url = "https://jitpack.io")
+        maven(url = "https://jogamp.org/deployment/maven")
     }
 }
 

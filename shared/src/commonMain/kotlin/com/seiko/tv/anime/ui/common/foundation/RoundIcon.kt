@@ -39,23 +39,28 @@ fun RoundIcon(
 ) {
   val painter = rememberVectorPainter(image = image)
   val scale by animateFloatAsState(if (isFocused) 1.2f else 1f)
+  val containerColor = if (isFocused) MaterialTheme.colorScheme.primary else background
+  val iconTint = if (isFocused) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+
   Column(
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
     Icon(
       painter = painter,
       contentDescription = contentDescription,
+      tint = iconTint,
       modifier = modifier
         .scale(scale)
         .padding(16.dp)
         .shadow(if (isFocused) MaterialTheme.uiValue.elevation else 0.dp, CircleShape)
-        .background(background, CircleShape)
+        .background(containerColor, CircleShape)
         .padding(MaterialTheme.uiValue.paddingHorizontalSmall)
         .size(40.dp)
     )
     Text(
       modifier = Modifier.padding(top = 4.dp),
       text = name,
+      color = MaterialTheme.colorScheme.onBackground,
       style = MaterialTheme.typography.labelLarge
     )
   }

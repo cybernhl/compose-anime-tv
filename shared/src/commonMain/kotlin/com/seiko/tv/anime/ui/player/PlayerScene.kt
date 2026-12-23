@@ -9,10 +9,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import chaintech.videoplayer.host.MediaPlayerEvent
+import chaintech.videoplayer.host.MediaPlayerHost
+import chaintech.videoplayer.model.VideoPlayerConfig
+import chaintech.videoplayer.ui.video.VideoPlayerComposable
 import com.seiko.compose.focuskit.handleBack
-import com.seiko.compose.player.TvVideoPlayer
-import com.seiko.compose.player.rememberPlatformPlayer
-import com.seiko.compose.player.rememberVideoPlayerController
 import com.seiko.tv.anime.LocalAppNavigator
 import com.seiko.tv.anime.ui.common.foundation.LoadingState
 import com.seiko.tv.anime.ui.common.foundation.TvSelectDialog
@@ -27,36 +28,63 @@ fun PlayerScene(episode: String) {
     return
   }
 
-  val player = rememberPlatformPlayer(source!!)
-  val controller = rememberVideoPlayerController(player)
-
-  var openDialog by remember { mutableStateOf(false) }
-  var isPlaying by remember(source) { mutableStateOf(false) }
-
-  fun savePlayState() {
-    isPlaying = controller.isPlaying
+  val videoUrl = when (val s = source!!) {
+    is com.seiko.compose.player.VideoPlayerSource.Network -> s.url
+    is com.seiko.compose.player.VideoPlayerSource.Raw -> ""
+  }
+  val headers = when (val s = source!!) {
+    is com.seiko.compose.player.VideoPlayerSource.Network -> s.headers
+    is com.seiko.compose.player.VideoPlayerSource.Raw -> emptyMap()
   }
 
-  fun restorePlayState() {
-    if (isPlaying) {
-      controller.play()
+  var isPaused by remember { mutableStateOf(false) }
+
+  val playerHost = remember(videoUrl) {
+    MediaPlayerHost(
+      mediaUrl = videoUrl,
+      autoPlay = true,
+      headers = headers.ifEmpty { null }
+    ).apply {
+      onEvent = { event ->
+        when (event) {
+          is MediaPlayerEvent.PauseChange -> {
+            isPaused = event.isPaused
+          }
+          else -> {}
+        }
+      }
     }
   }
+
+  var openDialog by remember { mutableStateOf(false) }
+  var wasPlaying by remember { mutableStateOf(true) }
 
   Box(
     modifier = Modifier
       .handleBack {
         if (!openDialog) {
           openDialog = true
-          savePlayState()
-          controller.pause()
+          wasPlaying = !isPaused
+          playerHost.pause()
         }
       }
   ) {
-    TvVideoPlayer(
-      player = player,
-      controller = controller,
-      modifier = Modifier.fillMaxSize()
+    VideoPlayerComposable(
+      modifier = Modifier.fillMaxSize(),
+      playerHost = playerHost,
+      playerConfig = VideoPlayerConfig(
+        isSeekBarVisible = true,
+        isDurationVisible = true,
+        isAutoHideControlEnabled = true,
+        enableBackButton = true,
+        backActionCallback = {
+          if (!openDialog) {
+            openDialog = true
+            wasPlaying = !isPaused
+            playerHost.pause()
+          }
+        }
+      )
     )
 
     if (openDialog) {
@@ -65,11 +93,14 @@ fun PlayerScene(episode: String) {
         text = "是否退出播放？",
         onCenterClick = {
           openDialog = false
+          playerHost.pause()
           navController.pop()
         },
         onCancelClick = {
           openDialog = false
-          restorePlayState()
+          if (wasPlaying) {
+            playerHost.play()
+          }
         },
       )
     }

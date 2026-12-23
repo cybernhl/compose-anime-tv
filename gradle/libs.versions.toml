@@ -101,4 +101,5 @@ javacv-player-core = { module = "com.github.CMingTseng.JavaCvPlayer:core", versi
 javacv-player-ui-compose = { module = "com.github.CMingTseng.JavaCvPlayer:core_ui_compose", version.ref = "javacv-player" }
 javacv-player-video-skia = { module = "com.github.CMingTseng.JavaCvPlayer:core-video-skia", version.ref = "javacv-player" }
 media3-common-lite = { module = "com.github.cybernhl.media:lib-common-lite", version = "727538c430" }
+chaintech-media-player = { module = "com.github.cybernhl.ComposeMultiplatformMediaPlayer:compose-multiplatform-media-player", version = "1.0.54" }
 bytedeco-ffmpeg-platform-gpl = { module = "org.bytedeco:ffmpeg-platform-gpl", version.ref = "bytedeco-ffmpeg" }

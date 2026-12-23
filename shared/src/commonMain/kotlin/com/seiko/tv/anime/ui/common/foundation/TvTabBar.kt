@@ -97,13 +97,19 @@ private fun TvTabBarItem(
   modifier: Modifier = Modifier,
 ) {
   val scale by animateFloatAsState(if (isFocused) 1.1f else 1f)
-  val background = if (isSelected) MaterialTheme.colorScheme.surface else Color.Transparent
+  val background = when {
+    isFocused -> MaterialTheme.colorScheme.primary
+    isSelected -> MaterialTheme.colorScheme.surfaceVariant
+    else -> Color.Transparent
+  }
+  val textColor = when {
+    isFocused -> MaterialTheme.colorScheme.onPrimary
+    isSelected -> MaterialTheme.colorScheme.primary
+    else -> MaterialTheme.colorScheme.onBackground
+  }
   Text(
     text = title,
-    color = when {
-      isFocused -> Color.Black
-      else -> Color.Unspecified
-    },
+    color = textColor,
     style = MaterialTheme.typography.bodyLarge,
     modifier = modifier
       .scale(scale)

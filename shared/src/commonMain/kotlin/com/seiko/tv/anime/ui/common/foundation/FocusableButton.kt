@@ -42,8 +42,8 @@ fun FocusableButton(
       defaultElevation = if (isFocused) MaterialTheme.uiValue.elevation else 0.dp
     ),
     colors = ButtonDefaults.buttonColors(
-      containerColor = MaterialTheme.colorScheme.surface,
-      contentColor = MaterialTheme.colorScheme.onSurface
+      containerColor = if (isFocused) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+      contentColor = if (isFocused) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
     ),
     content = {
       content(isFocused)
